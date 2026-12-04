@@ -1790,6 +1790,144 @@ export const COURSE = [
     ],
   },
   {
+    // Pilates, every day, taught in Spanish — so this unit is mostly what the
+    // instructor says, for the ear, and then a lesson of what Deb says back.
+    // Classes in Spain speak to you as tú (inspira, sube, baja) or as "we"
+    // (inspiramos, subimos); the focusNotes say so, because both will be
+    // heard on the same morning. The body words these lean on are the
+    // Palabras lessons that came with it (palabras-21 to palabras-24).
+    id: "pilates",
+    title: "El pilates",
+    subtitle: "What the instructor says, and what you say back",
+    color: "#00c2b2",
+    colorDark: "#00a294",
+    lessons: [
+      {
+        id: "pilates-1",
+        title: "Lie down and breathe",
+        phrases: [
+          {
+            id: "pilates-1-1",
+            text: "Nos tumbamos boca arriba.",
+            translation: "We lie down on our backs.",
+            focusNote:
+              "nos toom-BA-mos BO-ka a-REE-ba. 'Boca arriba' is literally 'mouth up' — on your back. 'Boca abajo', mouth down, is on your front. Roll the rr in arriba.",
+          },
+          {
+            id: "pilates-1-2",
+            text: "Inspira por la nariz.",
+            translation: "Breathe in through your nose.",
+            focusNote:
+              "eens-PEE-ra por la na-REETH. The z at the end is the Spain 'th'. You'll also hear 'inspiramos' — we breathe in — same instruction.",
+          },
+          {
+            id: "pilates-1-3",
+            text: "Espira por la boca.",
+            translation: "Breathe out through your mouth.",
+            focusNote:
+              "es-PEE-ra por la BO-ka. Espira, with an e — out. Inspira, with an i — in. Some teachers say 'suelta el aire', let the air go.",
+          },
+          {
+            id: "pilates-1-4",
+            text: "Mete el ombligo.",
+            translation: "Pull your belly button in.",
+            focusNote:
+              "ME-te el om-BLEE-go. The one you'll hear all class. 'Mete' is 'put in' — in Spain they also say 'mete tripa', tummy in.",
+          },
+          {
+            id: "pilates-1-5",
+            text: "Los brazos a lo largo del cuerpo.",
+            translation: "Arms along your body.",
+            focusNote:
+              "los BRA-thos a lo LAR-go del KWER-po. 'Brazos' has the Spain th. 'A lo largo de' is 'along' — arms long by your sides.",
+          },
+        ],
+      },
+      {
+        id: "pilates-2",
+        title: "Up, down and stretch",
+        phrases: [
+          {
+            id: "pilates-2-1",
+            text: "Sube la pierna derecha.",
+            translation: "Lift your right leg.",
+            focusNote:
+              "SOO-be la PYER-na de-RE-cha. 'Sube' — up; soft b. 'Derecha' is right, 'izquierda' is left: the two words to catch before the leg goes up.",
+          },
+          {
+            id: "pilates-2-2",
+            text: "Baja muy despacio.",
+            translation: "Lower it very slowly.",
+            focusNote:
+              "BA-kha mwee des-PA-thyo. The j is the throat-scrape h. 'Despacio' has the Spain th; slow means slow.",
+          },
+          {
+            id: "pilates-2-3",
+            text: "Dobla las rodillas.",
+            translation: "Bend your knees.",
+            focusNote:
+              "DO-bla las ro-DEE-yas. Soft b in dobla; the r at the start of rodillas is the rolled one, and ll is a y.",
+          },
+          {
+            id: "pilates-2-4",
+            text: "Estira los brazos hacia el techo.",
+            translation: "Stretch your arms towards the ceiling.",
+            focusNote:
+              "es-TEE-ra los BRA-thos A-thya el TE-cho. 'Hacia' — towards — is A-thya, silent h. 'El techo' is the ceiling.",
+          },
+          {
+            id: "pilates-2-5",
+            text: "Cambiamos de lado.",
+            translation: "We change sides.",
+            focusNote:
+              "kam-BYA-mos de LA-tho. 'Lado' ends soft — LA-tho. Your cue that the other leg is next.",
+          },
+        ],
+      },
+      {
+        id: "pilates-3",
+        title: "Saying something back",
+        phrases: [
+          {
+            id: "pilates-3-1",
+            text: "¿Así está bien?",
+            translation: "Is this right?",
+            focusNote:
+              "a-SEE es-TA BYEN. Stress at the end of así and está. Say it while holding the position and she'll fix it with her hands.",
+          },
+          {
+            id: "pilates-3-2",
+            text: "¿Me lo enseñas otra vez?",
+            translation: "Can you show me again?",
+            focusNote:
+              "me lo en-SE-nyas O-tra beth. The ñ is the ny of 'canyon'; 'vez' is beth — soft b and the Spain th.",
+          },
+          {
+            id: "pilates-3-3",
+            text: "Me duele un poco el cuello.",
+            translation: "My neck hurts a bit.",
+            focusNote:
+              "me DWE-le oon PO-ko el KWE-yo. 'Duele' is DWE-le, one glide. Worth saying before class, so she gives you another way to do it.",
+          },
+          {
+            id: "pilates-3-4",
+            text: "No llego.",
+            translation: "I can't reach.",
+            focusNote:
+              "no YE-go. ll is a y. Literally 'I don't arrive' — what you say when your toes are a long way off.",
+          },
+          {
+            id: "pilates-3-5",
+            text: "¡Qué agujetas tengo hoy!",
+            translation: "I'm so stiff today!",
+            focusNote:
+              "ke a-goo-KHE-tas TEN-go oy. 'Agujetas' is the ache the day after — the j is the throat-scrape h. Everyone in the class will agree with you.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     // The past, drilled Xerra-style: before a card will show its Spanish, the
     // lesson asks which SHAPE the sentence is — a dot in a box (preterite), a
     // line (imperfect), or a line reaching now (present perfect) — and the
@@ -3271,6 +3409,236 @@ export const COURSE = [
           },
         ],
       },
+      /* Four more, asked for as "más palabras … body parts for Pilates and
+         any other things you can think of": she does Pilates every day in
+         Spanish. Lesson ids carry on from palabras-20, phrase ids from 26.
+         The body from the neck down, the small joints the instructor
+         names, the mat and the pace, and the face — the nose and mouth the
+         breathing goes through. The El pilates unit uses all of them. */
+      {
+        id: "palabras-21",
+        title: "The body, for Pilates",
+        phrases: [
+          {
+            id: "palabras-26-1",
+            text: "el hombro",
+            translation: "the shoulder",
+            sounds: "OM, bro",
+            picture:
+              "A gym bro sits cross-legged on your shoulder chanting 'OMMM, bro' into your ear for the whole class.",
+            focusNote:
+              "OM-bro. The h is silent; stress on OM; the r is a single tap. 'Baja los hombros' — shoulders down — you'll hear every morning.",
+          },
+          {
+            id: "palabras-26-2",
+            text: "el cuello",
+            translation: "the neck",
+            sounds: "k-WAY, yo",
+            picture:
+              "A giraffe stretches its neck all the way up — k-WAY-yo — and snatches the yo-yo out of your hand.",
+            focusNote:
+              "KWE-yo. The cu is 'kw', the ll is a y, and the e is a clean 'eh'. Two syllables: KWE-yo.",
+          },
+          {
+            id: "palabras-26-3",
+            text: "el brazo",
+            translation: "the arm",
+            sounds: "BRA, though",
+            picture:
+              "Your arm gets stuck through a bra strap — 'a BRA, though?' — and you have to wave it at the whole class.",
+            focusNote:
+              "BRA-tho. The z is the Spain 'th' of 'think'; stress on BRA; tap the r.",
+          },
+          {
+            id: "palabras-26-4",
+            text: "la pierna",
+            translation: "the leg",
+            sounds: "PIER, na",
+            picture:
+              "The pier is held up by a hundred hairy legs instead of posts — PIER? NAH — and they wade off when you step on it.",
+            focusNote:
+              "PYER-na. One glide, pye; tap the r; stress on PYER. 'Sube la pierna' — leg up.",
+          },
+          {
+            id: "palabras-26-5",
+            text: "la cadera",
+            translation: "the hip",
+            sounds: "cad, THERE, a",
+            picture:
+              "A cad in a top hat puts his hand on your hip — 'well, THERE-a' — and you hip-check him into the swimming pool.",
+            focusNote:
+              "ka-DE-ra. Stress on DE; the d between vowels is soft, nearly the 'th' of 'this'; tap the r.",
+          },
+        ],
+      },
+      {
+        id: "palabras-22",
+        title: "The joints",
+        phrases: [
+          {
+            id: "palabras-27-1",
+            text: "el codo",
+            translation: "the elbow",
+            sounds: "co-DOUGH",
+            picture:
+              "You knead the bread dough with your elbows — co-DOUGH — and the baker screams.",
+            focusNote:
+              "KO-do. Stress on KO; the second d is soft, almost 'th' — not the hard d of 'dough'. Both o's pure.",
+          },
+          {
+            id: "palabras-27-2",
+            text: "la muñeca",
+            translation: "the wrist",
+            sounds: "moon, YEH, ka",
+            picture:
+              "A doll hangs from the moon by one wrist — moo-NYEH-ka — yelling 'yeah!' as she swings.",
+            focusNote:
+              "moo-NYE-ka. The ñ is the ny of 'canyon'; stress on NYE. It also means a doll — hence the picture.",
+          },
+          {
+            id: "palabras-27-3",
+            text: "el tobillo",
+            translation: "the ankle",
+            sounds: "toe, BEE, yo",
+            picture:
+              "A bee lands on your toe and walks up to your ankle — toe-BEE-YO! — and stings it.",
+            focusNote:
+              "to-BEE-yo. Soft b; the ll is a y; stress on BEE.",
+          },
+          {
+            id: "palabras-27-4",
+            text: "el dedo",
+            translation: "the finger, the toe",
+            sounds: "DEAD-oh",
+            picture:
+              "Your finger has gone grey — 'DEAD, oh!' — and you poke the instructor with it to prove it.",
+            focusNote:
+              "DE-do. Stress on DE; the second d is soft. A toe is a 'dedo del pie', a finger of the foot.",
+          },
+          {
+            id: "palabras-27-5",
+            text: "la tripa",
+            translation: "the tummy",
+            sounds: "TRIP-a",
+            picture:
+              "You trip over your own tummy — TRIP-a — and roll across the studio like a beach ball.",
+            focusNote:
+              "TREE-pa. Tap the r; the i is 'ee'. Everyday Spain word for belly — 'mete tripa', tummy in.",
+          },
+        ],
+      },
+      {
+        id: "palabras-23",
+        title: "On the mat",
+        phrases: [
+          {
+            id: "palabras-28-1",
+            text: "la colchoneta",
+            translation: "the mat",
+            sounds: "coal, show, NET-a",
+            picture:
+              "Your exercise mat is a black net full of coal — coal-show-NET-a — and you show everyone the soot on your back.",
+            focusNote:
+              "kol-cho-NE-ta. Four syllables, stress on NE. The ch is the ch of 'church'.",
+          },
+          {
+            id: "palabras-28-2",
+            text: "el suelo",
+            translation: "the floor",
+            sounds: "SWAY-low",
+            picture:
+              "You sway lower and lower until you're lying flat on the floor — SWAY-low — and the class steps over you.",
+            focusNote:
+              "SWE-lo. One glide, swe; the e is a clean 'eh', not 'ay'; stress on SWE.",
+          },
+          {
+            id: "palabras-28-3",
+            text: "la pelota",
+            translation: "the ball",
+            sounds: "pay, LOT, a",
+            picture:
+              "The instructor makes you pay a lot — pe-LOT-a — for one wobbly rubber ball, and it bursts.",
+            focusNote:
+              "pe-LO-ta. Stress on LO; the e is short 'eh'; the t is soft and dry, no puff of air.",
+          },
+          {
+            id: "palabras-28-4",
+            text: "respirar",
+            translation: "to breathe",
+            sounds: "ress-pee-RAR",
+            picture:
+              "A lion at the back of the class breathes in so hard the mats lift, then breathes out — 'ress-pee-RAAR!'",
+            focusNote:
+              "res-pee-RAR. Stress at the end; tap the first r, and the last one too. The instructor says 'respira' — breathe.",
+          },
+          {
+            id: "palabras-28-5",
+            text: "despacio",
+            translation: "slowly",
+            sounds: "dess-PATH-yo",
+            picture:
+              "A snail inches down the path to the spa — dess-PATH-yo — and everyone has to wait behind it.",
+            focusNote:
+              "des-PA-thyo. The c before i is the Spain 'th'; stress on PA. 'Más despacio, por favor' — slower, please.",
+          },
+        ],
+      },
+      {
+        id: "palabras-24",
+        title: "The face and the middle",
+        phrases: [
+          {
+            id: "palabras-29-1",
+            text: "la nariz",
+            translation: "the nose",
+            sounds: "na, WREATH",
+            picture:
+              "Someone hangs a Christmas wreath on your nose — na-WREATH — and you have to breathe in through the holly.",
+            focusNote:
+              "na-REETH. Tap the r; the z at the end is the Spain 'th'; stress at the end.",
+          },
+          {
+            id: "palabras-29-2",
+            text: "la boca",
+            translation: "the mouth",
+            sounds: "BOW-ka",
+            picture:
+              "Your mouth is tied shut with a big red bow — BOW-ka — and you have to breathe out through it anyway.",
+            focusNote:
+              "BO-ka. A pure o, no 'ow' glide at the end of it; soft b; stress on BO.",
+          },
+          {
+            id: "palabras-29-3",
+            text: "el ojo",
+            translation: "the eye",
+            sounds: "OH, ho!",
+            picture:
+              "A pirate shuts one eye, peers at you through a telescope and goes 'OH-HO!'",
+            focusNote:
+              "O-kho. The j is the throat-scrape h, rougher than English h; stress on O. Two pure o's.",
+          },
+          {
+            id: "palabras-29-4",
+            text: "el pecho",
+            translation: "the chest",
+            sounds: "PET-show",
+            picture:
+              "At the pet show a poodle sits on your chest — PET-show — and wins first prize for it.",
+            focusNote:
+              "PE-cho. The ch is the ch of 'church'; stress on PE; the e is a clean 'eh'.",
+          },
+          {
+            id: "palabras-29-5",
+            text: "el ombligo",
+            translation: "the belly button",
+            sounds: "om, BLEE, go",
+            picture:
+              "Your belly button is a launch button: press it and a voice counts 'om… BLEE… GO!' and you take off.",
+            focusNote:
+              "om-BLEE-go. Stress on BLEE; the g between vowels is soft. 'Mete el ombligo' — belly button in — is the Pilates line.",
+          },
+        ],
+      },
     ],
   },
 ];
@@ -3969,6 +4337,147 @@ export const STORIES = [
       { q: "How many kings were there in the end?", options: ["Uno", "Tres", "Doce"], answer: 2 },
     ],
   },
+  /* Eight more Short ones, asked for as "more stories, but not the really
+     hard ones — I'm having a little bit of trouble getting through those".
+     All `tier: "easy"`: four lines, three questions, the present tense, and
+     the El pilates unit's words wherever they fit, since the class is the
+     Spanish she hears every day. Lucía is the teacher from historia-24. */
+  {
+    id: "historia-35",
+    tier: "easy",
+    title: "La colchoneta",
+    teaser: "Lie down, and breathe",
+    lines: [
+      { es: "Deb llega a pilates y coge una colchoneta.", en: "Deb arrives at Pilates and takes a mat." },
+      { es: "Se tumba en el suelo, boca arriba.", en: "She lies down on the floor, on her back." },
+      { es: "—Inspira por la nariz —dice Lucía.", en: "'Breathe in through your nose,' says Lucía." },
+      { es: "—Y espira por la boca. Muy bien.", en: "'And breathe out through your mouth. Very good.'" },
+    ],
+    questions: [
+      { q: "What does Deb take?", options: ["Una pelota", "Una colchoneta", "Una manta"], answer: 1 },
+      { q: "Where does she lie down?", options: ["En el suelo", "En el sofá", "En la cama"], answer: 0 },
+      { q: "How does she breathe in?", options: ["Por la boca", "Por la nariz", "Muy rápido"], answer: 1 },
+    ],
+  },
+  {
+    id: "historia-36",
+    tier: "easy",
+    title: "La pierna derecha",
+    teaser: "Up, down, and the other side",
+    lines: [
+      { es: "—Sube la pierna derecha —dice Lucía.", en: "'Lift your right leg,' says Lucía." },
+      { es: "—Ahora baja muy despacio.", en: "'Now lower it very slowly.'" },
+      { es: "Deb baja la pierna, pero muy rápido.", en: "Deb lowers her leg, but very fast." },
+      { es: "—¡Despacio, Deb! —dice Lucía—. Y cambiamos de lado.", en: "'Slowly, Deb!' says Lucía. 'And we change sides.'" },
+    ],
+    questions: [
+      { q: "Which leg goes up first?", options: ["La pierna derecha", "La pierna izquierda", "Las dos"], answer: 0 },
+      { q: "How does Deb lower it?", options: ["Muy despacio", "Muy rápido", "Con la mano"], answer: 1 },
+      { q: "What happens next?", options: ["Se van a casa", "Toman un café", "Cambian de lado"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-37",
+    tier: "easy",
+    title: "La pelota",
+    teaser: "A ball between the knees",
+    lines: [
+      { es: "Hoy en clase hay una pelota pequeña para cada persona.", en: "Today in class there's a small ball for each person." },
+      { es: "—La pelota entre las rodillas —dice Lucía.", en: "'The ball between your knees,' says Lucía." },
+      { es: "Deb aprieta, pero la pelota sale volando.", en: "Deb squeezes, but the ball goes flying." },
+      { es: "Toda la clase se ríe, y Deb también.", en: "The whole class laughs, and so does Deb." },
+    ],
+    questions: [
+      { q: "What is the ball like?", options: ["Grande", "Pequeña", "Roja"], answer: 1 },
+      { q: "Where does the ball go?", options: ["Entre las rodillas", "En la mano", "Debajo de la cabeza"], answer: 0 },
+      { q: "What does the class do?", options: ["Se va", "Se ríe", "Aplaude"], answer: 1 },
+    ],
+  },
+  {
+    id: "historia-38",
+    tier: "easy",
+    title: "Agujetas",
+    teaser: "The morning after",
+    lines: [
+      { es: "Por la mañana a Deb le duelen las piernas.", en: "In the morning Deb's legs hurt." },
+      { es: "En el ascensor ve a Carmen.", en: "In the lift she sees Carmen." },
+      { es: "—¡Qué agujetas tengo hoy! —dice Deb.", en: "'I'm so stiff today!' says Deb." },
+      { es: "—Es el pilates —dice Carmen—. Un baño caliente y a dormir.", en: "'It's the Pilates,' says Carmen. 'A hot bath and off to bed.'" },
+    ],
+    questions: [
+      { q: "What hurts?", options: ["La cabeza", "Las piernas", "La mano"], answer: 1 },
+      { q: "Where does Deb see Carmen?", options: ["En el ascensor", "En el mercado", "En la farmacia"], answer: 0 },
+      { q: "What does Carmen suggest?", options: ["Un café", "Un médico", "Un baño caliente"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-39",
+    tier: "easy",
+    title: "Más despacio",
+    teaser: "Lucía talks very fast",
+    lines: [
+      { es: "Lucía habla muy rápido y Deb no entiende.", en: "Lucía talks very fast and Deb doesn't understand." },
+      { es: "—Perdona, ¿puedes hablar más despacio? —pregunta Deb.", en: "'Sorry, can you speak more slowly?' Deb asks." },
+      { es: "—Claro —dice Lucía—. Dobla... las... rodillas.", en: "'Of course,' says Lucía. 'Bend... your... knees.'" },
+      { es: "Deb dobla las rodillas. —¿Así está bien? —Perfecto.", en: "Deb bends her knees. 'Is this right?' 'Perfect.'" },
+    ],
+    questions: [
+      { q: "Why doesn't Deb understand?", options: ["Lucía habla muy rápido", "Lucía habla inglés", "Hay mucho ruido"], answer: 0 },
+      { q: "What does Lucía tell her to bend?", options: ["Los brazos", "Las rodillas", "La espalda"], answer: 1 },
+      { q: "What does Lucía say at the end?", options: ["Otra vez", "Despacio", "Perfecto"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-40",
+    tier: "easy",
+    title: "Un café después de clase",
+    teaser: "Ana from the next mat",
+    lines: [
+      { es: "Después de pilates, Deb toma un café con Ana.", en: "After Pilates, Deb has a coffee with Ana." },
+      { es: "Ana está siempre en la colchoneta de al lado.", en: "Ana is always on the mat next to hers." },
+      { es: "—Me duele un poco el cuello —dice Ana.", en: "'My neck hurts a bit,' says Ana." },
+      { es: "—A mí la espalda —dice Deb—. Pero mañana volvemos.", en: "'My back does,' says Deb. 'But we'll be back tomorrow.'" },
+    ],
+    questions: [
+      { q: "Who does Deb have coffee with?", options: ["Con Lucía", "Con Ana", "Con Carmen"], answer: 1 },
+      { q: "What hurts Ana?", options: ["El cuello", "La rodilla", "El pie"], answer: 0 },
+      { q: "When are they going back?", options: ["El lunes", "Nunca", "Mañana"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-41",
+    tier: "easy",
+    title: "Hace frío",
+    teaser: "A scarf, a coat, and the wrong umbrella",
+    lines: [
+      { es: "Hoy hace mucho frío en Barcelona.", en: "It's very cold in Barcelona today." },
+      { es: "Deb se pone el abrigo y la bufanda.", en: "Deb puts on her coat and her scarf." },
+      { es: "—¿Y el paraguas? —pregunta Manolo en el portal.", en: "'And your umbrella?' asks Manolo in the entrance hall." },
+      { es: "—No llueve —dice Deb. Cinco minutos después, llueve.", en: "'It isn't raining,' says Deb. Five minutes later, it rains." },
+    ],
+    questions: [
+      { q: "What is the weather like?", options: ["Hace calor", "Hace mucho frío", "Hace sol"], answer: 1 },
+      { q: "What does Deb put on?", options: ["El abrigo y la bufanda", "El jersey y la manta", "Un sombrero"], answer: 0 },
+      { q: "What happens five minutes later?", options: ["Sale el sol", "Nieva", "Llueve"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-42",
+    tier: "easy",
+    title: "Un regalo para Lucía",
+    teaser: "The last class before Christmas",
+    lines: [
+      { es: "Es la última clase antes de Navidad.", en: "It's the last class before Christmas." },
+      { es: "Deb lleva un regalo para Lucía: una planta pequeña.", en: "Deb brings a present for Lucía: a small plant." },
+      { es: "—¡Gracias, Deb! ¡Qué bonita! —dice Lucía.", en: "'Thank you, Deb! How pretty!' says Lucía." },
+      { es: "—Feliz Navidad —dice Deb—. Y mete el ombligo.", en: "'Merry Christmas,' says Deb. 'And pull your belly button in.'" },
+    ],
+    questions: [
+      { q: "Which class is it?", options: ["La primera", "La última antes de Navidad", "La clase de los lunes"], answer: 1 },
+      { q: "What is the present?", options: ["Una planta pequeña", "Una pelota", "Una bufanda"], answer: 0 },
+      { q: "What does Deb say at the end?", options: ["Inspira por la nariz", "Cambiamos de lado", "Mete el ombligo"], answer: 2 },
+    ],
+  },
 ];
 
 /* The climb, in order. A story names its tier; the list groups by it and
@@ -4072,7 +4581,18 @@ export const FRAMES = [
     en: "My {noun} hurts.",
     tiles: ["me duele", "{np}"],
     article: "def",
-    nouns: ["palabras-22-1", "palabras-22-2", "palabras-22-3", "palabras-22-4", "palabras-22-5"],
+    nouns: ["palabras-22-1", "palabras-22-2", "palabras-22-3", "palabras-22-4", "palabras-22-5", "palabras-26-1", "palabras-26-2", "palabras-26-4", "palabras-26-5", "palabras-27-2", "palabras-27-3"],
+  },
+  {
+    // The Pilates instructor's own sentence, from the El pilates unit.
+    id: "frame-estira",
+    gist: "stretch",
+    es: "Estira {np}.",
+    en: "Stretch your {noun}.",
+    tiles: ["estira", "{np}"],
+    article: "def",
+    nouns: ["palabras-26-3", "palabras-26-4", "palabras-26-2", "palabras-22-2", "palabras-22-5", "palabras-27-4"],
+    english: { "palabras-27-4": "finger" },
   },
   {
     id: "frame-cuesta",

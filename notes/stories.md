@@ -107,3 +107,17 @@ and a *Next story* button; the store holds `best: 2, of: 3, times: 1` and
 last story offers only *Read it again*; an open story ticks `awards.study`
 and export carries `stories`. The smoke script is in the session scratchpad
 with the others.
+
+## Eight more Short ones (v74)
+
+Asked for as *"more stories, but not the really hard ones — I'm having a
+little bit of trouble getting through those"*. So `historia-35` to
+`historia-42` are all `tier: "easy"`: four lines, three questions, the
+present tense. Six are set in the Pilates class (Lucía from `historia-24`,
+and Ana from the next mat) and lean on the El pilates unit's words; one is
+the winter words and Manolo; one is the last class before Christmas. They
+list under *Short*, numbered 35 to 42 — the Short banner now counts twenty.
+The lesson for later batches: the climb was asked for and then outrun, so
+the Short tier is where new stories go by default unless she asks for
+harder. `tools/checks/content.js` asserts every Short story keeps its tier's
+promise and that the list shows every story.
