@@ -97,3 +97,24 @@ available.
   `tools/checks/content.js` came with them: unique ids and texts, every
   Palabras word with its sounds, picture and focusNote, none ending in a
   stop, and the Words tile's count matching the course.
+
+- **El pilates, and four more Palabras lessons** (v74), asked for as *"más
+  palabras … maybe some more words about body parts for Pilates and any
+  other things you can think of"*, with the note that she does Pilates every
+  day and the instructor speaks Spanish. So the focus is the ear: the unit
+  (`pilates-1` to `pilates-3`, between Las fiestas and El pasado) is two
+  lessons of what the instructor says — boca arriba, inspira / espira,
+  mete el ombligo, sube, baja, dobla, estira, cambiamos de lado — and one
+  of what Deb says back (¿Así está bien?, No llego, ¡Qué agujetas!). The
+  focusNotes warn that classes in Spain use tú (*inspira*) and "we"
+  (*inspiramos*) interchangeably. The words (`palabras-21` to
+  `palabras-24`, phrase ids from `palabras-26-1`) are the body from the
+  neck down, the joints, the mat and the pace (*despacio*, *respirar*), and
+  the face and middle — the nose and mouth the breathing goes through, and
+  *el ombligo*, which the instructor says all class. *La muñeca* is wrist
+  and doll both; *el dedo* finger and toe. Build got the new body words in
+  *Me duele …* and an eighth frame, *Estira …* (`frame-estira`).
+  Eight more Short stories came with them — see `notes/stories.md`.
+  `tools/checks/content.js` now also asserts the unit's shape and place,
+  every story answer in range, and every Short story four lines / three
+  questions.

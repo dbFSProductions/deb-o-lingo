@@ -277,13 +277,13 @@ state below changed, update this one.
 
 ## State
 
-- **v73 / `debolingo-v73`** — `js/version.js` first, `sw.js` second.
+- **v74 / `debolingo-v74`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
   the streak and the cog.
-- The course is fourteen units behind Practice, Palabras (twenty lessons,
-  a hundred and one words) behind Words, and thirty-four stories in five tiers.
+- The course is fifteen units behind Practice, Palabras (twenty-four lessons,
+  a hundred and twenty-one words) behind Words, and forty-two stories in five tiers.
 - Azure (key on the phone) does voices and scoring. The shared Worker does
   every AI call and the drawings.
 - v62 was a refactor with no intended change in behaviour: `app.js` split
@@ -307,4 +307,7 @@ state below changed, update this one.
   a trip, tap to hear, nothing recorded or saved. `notes/france.md`.
 - v73: the France strip hides itself after 2026-11-28 10:00 UTC
   (`FRANCE_UNTIL`); the page stays in the code.
+- v74: Pilates — a unit of what the instructor says (El pilates, before
+  El pasado), twenty body and mat words in Palabras, a Build frame
+  (*Estira …*), and eight more Short stories. `notes/content.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
