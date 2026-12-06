@@ -218,6 +218,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `review.js` covers Review: the ladder, the shuffled session, and the
   three ways a card is asked, with `Math.random` steered. `review-fresh.js`:
   cards put aside, and the top-up.
+- `pitch-quiet.js`: a quiet take still draws the blue intonation line
+  (a fake microphone playing a synthetic phrase).
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -277,7 +279,7 @@ state below changed, update this one.
 
 ## State
 
-- **v74 / `debolingo-v74`** — `js/version.js` first, `sw.js` second.
+- **v75 / `debolingo-v75`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -310,4 +312,7 @@ state below changed, update this one.
 - v74: Pilates — a unit of what the instructor says (El pilates, before
   El pasado), twenty body and mat words in Palabras, a Build frame
   (*Estira …*), and eight more Short stories. `notes/content.md`.
+- v75: the blue intonation line draws on quiet takes — the pitch
+  tracker's loudness gate is relative to the clip, not fixed. From Xerra's
+  v152. `notes/audio.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
