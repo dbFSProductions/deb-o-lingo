@@ -981,7 +981,8 @@ async function handleRecording({ blob, duration }) {
   if (state.attempt?.id !== attempt.id) return;
   if (result) {
     Object.assign(attempt, result);
-    // The melody, against the model she heard: a fifth of the score. Null
+    // The melody, against the model she heard: under 60 it costs a little
+    // (`attemptScore`). Null
     // when either clip had too little voiced sound, or there was no model
     // to compare with; the score is then the words alone.
     attempt.intonation = intonationScore(state.modelAnalysis?.pitch, state.attemptAnalysis?.pitch);

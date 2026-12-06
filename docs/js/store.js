@@ -333,31 +333,49 @@ function writeJSON(key, value) {
 
 /* The one number the app shows and judges by: how the whole phrase went.
 
-   Until v76 it was the weakest word — one stubborn sound failed the whole
-   card, every time, and Deb was disheartened by numbers that never moved
-   while most of what she said was right. It is now:
+   v76 made it the whole phrase instead of the weakest word — one stubborn
+   sound failed the whole card, every time, and Deb was disheartened. v77
+   made it honest again: averaging Azure's *word* scores let a broad English
+   accent through at 90 and more, because Azure's word score is far kinder
+   than the sounds inside it. Measured on one phone's takes of eight café
+   phrases, each said three ways (best effort, a UK guiri accent, an
+   Englishman's American doing bad Spanish): "vaso" in the guiri take was a
+   word score of 94 over sounds of 74, 75, 41 and 11. So:
 
-   - the mean of Azure's per-word accuracy, a word Azure marks as omitted
-     counting zero (not saying it is still the worst way of saying it), and
-   - when the go has one, its melody (`attempt.intonation`, 0–100, from
-     `intonationScore` in score.js: how closely her rise and fall follows the
-     model's) at a fifth: 0.8 · words + 0.2 · melody.
+   - **each word is the mean of its sounds** (`wordScore`) — Azure's per-
+     phoneme accuracy — falling back to its word score when Azure gave no
+     sounds. A word marked omitted counts zero; a word marked inserted (said
+     but not in the card) is not part of the card and is left out;
+   - **the phrase is the mean of its words** (`wordsScore`);
+   - **the melody can only take off**, never add: below MELODY_FREE (60) on
+     `attempt.intonation` the score loses a fifth of the shortfall — a tune
+     at 0 costs 12. It was +20% of the score in v76, which gave silence a
+     melody of 100 and twenty free points; and on those takes the melody of
+     a best effort ranged 49–100, too noisy to hand out credit on. It counts
+     only when Azure heard at least one word.
 
-   An attempt without a melody reading — every one before v76, and any go
-   whose model was the phone's own voice — is scored on its words alone. Word
-   detail has been stored on every scored attempt since the first version, so
-   the whole history is read the new way with no migration. Azure's
-   aggregates are the fallback for an attempt that somehow has no words.
+   On those takes: best effort 72–100 (mean 92), the guiri 12–73 (57), the
+   impression 0–79 (41); v76 had them at 94, 73 and 44. `notes/drill.md`.
 
-   The score card still names the weakest word, as the one to work on.
+   Every attempt is read this way, the old ones included: sounds have been
+   stored on every scored attempt since the first version. Azure's aggregates
+   are the fallback for an attempt that somehow has no words.
 
    Xerra keeps the weakest word. This one is deliberately Deb-o-lingo's own. */
-export const WORDS_WEIGHT = 0.8;
+export const MELODY_FREE = 60;
+export const MELODY_WEIGHT = 0.2;
+
+/** One word's score, 0–100, or null if it has none (or is not in the card). */
+export function wordScore(word) {
+  if (!word || word.errorType === "Insertion") return null;
+  if (word.errorType === "Omission") return 0;
+  const sounds = (word.phonemes ?? []).map((p) => p.score).filter((v) => typeof v === "number");
+  if (sounds.length) return sounds.reduce((a, b) => a + b, 0) / sounds.length;
+  return typeof word.score === "number" ? word.score : null;
+}
 
 export function wordsScore(attempt) {
-  const scores = (attempt?.words ?? [])
-    .map((word) => (word.errorType === "Omission" ? 0 : word.score))
-    .filter((score) => typeof score === "number");
+  const scores = (attempt?.words ?? []).map(wordScore).filter((score) => typeof score === "number");
   if (scores.length) return scores.reduce((a, b) => a + b, 0) / scores.length;
   return attempt?.accuracy ?? attempt?.overall ?? null;
 }
@@ -366,7 +384,9 @@ export function attemptScore(attempt) {
   const words = wordsScore(attempt);
   if (words == null) return null;
   const melody = attempt?.intonation;
-  return typeof melody === "number" ? WORDS_WEIGHT * words + (1 - WORDS_WEIGHT) * melody : words;
+  const heard = (attempt?.words ?? []).some((w) => w.errorType !== "Omission" && w.errorType !== "Insertion");
+  if (typeof melody !== "number" || !heard) return words;
+  return Math.max(0, words - MELODY_WEIGHT * Math.max(0, MELODY_FREE - melody));
 }
 
 export function uid() {

@@ -173,9 +173,11 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
 
 Each has a full argument in `notes/`. Do not reverse one without reading it.
 
-- **The score is the whole phrase** (`attemptScore`): the mean of the words
-  (an omission is zero) with the melody at a fifth. It was the weakest word
-  until v76; Deb was disheartened. Xerra keeps the weakest word.
+- **The score is the whole phrase** (`attemptScore`): each word the mean of
+  its *sounds*, the phrase the mean of its words (an omission is zero), and
+  a melody under 60 takes a little off — it never adds. It was the weakest
+  word until v76 (Deb was disheartened); v76's average of Azure's word
+  scores let an English accent through (v77). Xerra keeps the weakest word.
   Pronunciation Pro alone reads Azure's blend, by request. `notes/drill.md`.
 - **Nothing is locked.** Ticks and the streak record; they never gate.
 - **Only spoken attempts count.** A typed go in quiet mode, a story and a
@@ -224,6 +226,10 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   (a fake microphone playing a synthetic phrase).
 - `phrase-score.js`: the phrase score's sums, the melody measure on
   synthetic tunes, and two goes in the drill with a synthetic model clip.
+- `score-accents.js`: the score against real takes of eight phrases said
+  three ways (best effort, guiri, impression), kept in `fixtures/`.
+- `word-say.js`: the hear-one-word buttons under the dial and in a chip's
+  box, pressed, against a fake synthesiser that logs what it said.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -283,7 +289,7 @@ state below changed, update this one.
 
 ## State
 
-- **v76 / `debolingo-v76`** — `js/version.js` first, `sw.js` second.
+- **v77 / `debolingo-v77`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -322,4 +328,8 @@ state below changed, update this one.
 - v76: the score is the whole phrase — the words averaged, the melody (how
   her rise and fall follows the model's) a fifth. Level two and Review read
   it, bands unchanged. `notes/drill.md`.
+- v77: each word is scored by its sounds, and the melody can only cost —
+  tested against real takes in a guiri accent (`score-accents.js`). The
+  weakest words under the dial, and every chip's sounds box, can be played
+  on their own (and Slow), from Xerra. `notes/drill.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.

@@ -257,3 +257,85 @@ banner no longer says "the tinted words".
 Pronunciation Pro still reads Azure's blend; nothing about it changed.
 `tools/checks/phrase-score.js` covers the sums, the calibration above and two
 goes through the drill with a synthetic model clip.
+
+---
+
+## Hear one word (v77, from Xerra)
+
+Asked for from the phone, because fin·o·lingo has it: the words that marked
+her down can be played on their own. Under the dial, the weakest word (or
+words) gets a play button beside its name; tapping a chip opens its sounds
+box with a play button and *Slow* (at `settings.slowRate`), whether or not
+Azure gave the word any sounds.
+
+The word is synthesised on its own through `sayAloud` (which now takes an
+optional `{ rate }`), not cut out of the model clip — Azure's word timings
+are for her recording, not the model's — and cached like any line, so a
+second tap is free. A word said alone is its full form, a touch fuller than
+inside the sentence. Trailing punctuation is stripped before it is said.
+
+Which words are named came over from Xerra with it: only a word under 90
+(`PASS_GREAT`) is named at all, every word on the lowest score is named
+rather than the first of them, and none when more than three tie — the
+whole phrase is then the finding.
+
+Also: `intonationScore` now returns null, not 0, when the model's own line
+is flat — there is nothing to copy, so it is no reading, and the score is the
+words alone. (A real voice is never flat; the checks' tone model was.)
+
+`tools/checks/word-say.js` presses the buttons against a fake Azure that
+writes down what it was asked to synthesise and spies on playback rate.
+
+---
+
+## The phrase score, made honest: words by their sounds, melody only costs (v77)
+
+Within an hour of v76 reaching the phone: *"I can now say a phrase in a
+really bad English guiri accent and still get 94."* The tester then said
+eight café phrases three ways each — as well as they could, in a UK guiri
+accent, and as an Englishman doing an American doing bad Spanish (*"Yow,
+tangow uno problemowww"*) — and sent the export. What it showed:
+
+- **Azure's word score is far kinder than the sounds inside it.** In the
+  guiri *Un vaso de agua, por favor* the words scored 96, 94, 94, 98, 100,
+  98; the sounds in them included 28, 32, 11, 40, 46 and 31. Averaging word
+  scores (v76) hides an accent almost entirely.
+- **The melody was too noisy to give points.** Best-effort takes read
+  49–100, guiri takes 0–100, and a take Azure heard nothing in read 100 —
+  twenty free points for silence.
+
+So `attemptScore` is now: each word the mean of its sounds (`wordScore`;
+Azure's word score only when it gave no sounds; omitted 0; inserted words
+left out, since they are not in the card); the phrase the mean of its words;
+less `0.2 × (60 − melody)` when the melody is under `MELODY_FREE` (60) and
+Azure heard at least one word. A melody can cost at most twelve and never
+adds. Chips are coloured, and the weakest word chosen, by `wordScore` too,
+so a chip no longer shows green over red sounds.
+
+The takes, scored each way (the first take of each phrase was the best
+effort, the second the guiri, the third the impression):
+
+| | best effort | UK guiri | American impression |
+|---|---|---|---|
+| v76: Azure words 0.8 + melody 0.2 | 85–100, mean 94 | 33–91, mean 73 | 0–83, mean 44 |
+| sounds only | 72–100, mean 92 | 12–80, mean 60 | 0–79, mean 46 |
+| sounds 0.8 + melody 0.2 | 73–100, mean 91 | 24–72, mean 58 | 0–76, mean 43 |
+| **sounds, melody costs under 60 (shipped)** | **72–100, mean 92** | **12–73, mean 57** | **0–79, mean 41** |
+
+Every guiri take is now under 75, which is a miss in Review and does not
+count towards Level two, and on every phrase the best effort beats both
+accents. The impression's 79 is *Me cobra, por favor*, short enough that
+little can go wrong. The best efforts under 85 (*Una copa de vino tinto* 72,
+*Un cortado* 83) were marked down on real sounds — `vino` 34, 86, 46, 25.
+
+The scores themselves (no audio, no transcripts) are kept as
+`tools/checks/fixtures/accent-takes.json`, and `tools/checks/score-accents.js`
+holds the score to them: best efforts average 88+, none under 70; every
+guiri take under 75, averaging 65 or less; the impression 50 or less; best
+effort above both accents on every phrase; silence 0. Change the score and
+that check says whether it still tells an accent from an effort.
+
+One speaker, one phone, one evening, and the "best effort" is an English
+speaker's — Deb's own best will sit wherever it sits. The whole history is
+re-read this way, so some cards that crossed into Level two on v76's kinder
+numbers will need their good goes again.
