@@ -1,6 +1,6 @@
 // After an attempt: the comparison, the score card, and the waveform and pitch canvases.
 
-import { attemptScore } from "./store.js";
+import { attemptScore, wordsScore } from "./store.js";
 import { relativeSemitones, resample } from "./audio.js";
 import { scoring } from "./speech.js";
 import { PASS_GREAT, PASS_OK, esc, player, scoreClass, scoreColour, state, view } from "./core.js";
@@ -61,24 +61,31 @@ function renderScore(attempt) {
   const circumference = 2 * Math.PI * 30;
   const dash = (score / 100) * circumference;
 
-  /* The dial is the weakest word, so the verdict talks about that rather than
-     about the phrase as a whole — 90 now means every single word cleared 90,
-     which is a much harder thing to have done. */
-  const verdict =
-    score >= 95
-      ? "Every word landed. Say it just like that."
+  /* The dial is the whole phrase: the words on average, with the melody at a
+     fifth (`attemptScore`). The verdict talks about the phrase. */
+  // When the words are there and the tune is not, say that rather than
+  // pointing at words that are already green.
+  const words = wordsScore(attempt);
+  const tuneIsTheGap =
+    typeof attempt.intonation === "number" && words >= PASS_GREAT && attempt.intonation < PASS_OK;
+  const verdict = tuneIsTheGap && score < PASS_GREAT
+    ? "The words are there — now copy the tune. Open Intonation and follow the green line."
+    : score >= 95
+      ? "Lovely — say it just like that."
       : score >= PASS_GREAT
-      ? "Solid — even your weakest word is close."
+      ? "Really good. That would be understood without a second thought."
       : score >= PASS_OK
-      ? "Understandable. The tinted words are what's holding it back."
+      ? "Good — understandable. The tinted words are the ones to polish."
       : score >= 55
-      ? "Some of it landed. Play the model again and copy the rhythm."
-      : "Not there yet. Slow it down and go word by word.";
+      ? "Getting there. Play the model again and copy the rhythm."
+      : "Early days with this one. Slow it down and go word by word.";
 
   /* Azure's aggregates sit here rather than in the dial. All three are
      generous — they average away the one word she got wrong — so they're worth
      seeing and not worth being judged by. */
   const sub = [
+    ["Words", words],
+    ["Melody", attempt.intonation],
     ["Accuracy", attempt.accuracy],
     ["Fluency", attempt.fluency],
     ["Complete", attempt.completeness],
@@ -98,10 +105,10 @@ function renderScore(attempt) {
     )
     .join("");
 
-  // Whichever chip is reddest is the dial — say so, so the number has somewhere
-  // to point rather than being a verdict from nowhere.
+  // The reddest chip is named under the dial as the one to work on.
+  // Only worth naming when it is short of great; five 95s have no weakest word.
   const weakest = attempt.words
-    .filter((word) => typeof word.score === "number" || word.errorType === "Omission")
+    .filter((word) => word.errorType === "Omission" || (typeof word.score === "number" && word.score < PASS_GREAT))
     .sort((a, b) => (a.errorType === "Omission" ? 0 : a.score) - (b.errorType === "Omission" ? 0 : b.score))[0];
 
   return `
@@ -128,10 +135,10 @@ function renderScore(attempt) {
       ${attempt.transcript ? `<p class="tiny muted" style="margin-top:12px">Heard: ${esc(attempt.transcript)}</p>` : ""}
       ${
         weakest
-          ? `<p class="tiny muted" style="margin-top:6px">The score is your weakest word${
+          ? `<p class="tiny muted" style="margin-top:6px">${
               weakest.errorType === "Omission"
-                ? ` — “${esc(weakest.word)}” didn't come out at all`
-                : `, “${esc(weakest.word)}”`
+                ? `“${esc(weakest.word)}” didn't come out at all — that's the one to work on`
+                : `Your weakest word was “${esc(weakest.word)}”`
             }. Tap a chip for its sounds.</p>`
           : ""
       }
@@ -214,14 +221,91 @@ function drawWave(canvas, envelope, colourVar) {
   });
 }
 
+/* ---------------------------------------------------------------- intonation
+
+   How closely the rise and fall of her take follows the model's: 0–100, or
+   null when either clip has too little voiced sound to say. It is a fifth of
+   the phrase score (`attemptScore` in store.js) and the Melody sub-score.
+
+   Each contour is put in semitones from its own speaker's median, so a voice
+   pitched higher or lower is not marked down, and cut to the stretch from its
+   first voiced frame to its last, so a pause before she starts does not shift
+   her line against the model's. Both are stretched to the same length and
+   compared by correlation: the shape of the melody, not its size — a rise
+   where the model rises and a fall where it falls is the whole of it for a
+   beginner, and a smaller swing than a native's is not wrong. A correlation
+   of INTONATION_FULL or better is 100, none or negative is 0, linear between.
+   A flat, sing-song or upside-down line correlates with nothing and scores
+   low; that is the point.
+
+   It is rough: a pitch tracker on a phone recording, compared without lining
+   syllables up. Hence a fifth of the score and not more. */
+const INTONATION_POINTS = 60;
+const INTONATION_FULL = 0.8;
+const INTONATION_MIN_OVERLAP = 12;
+
+/* The tracker throws single frames an octave or more off at the edges of a
+   syllable (+17 semitones on the synthetic phrase), and one of those swamps a
+   correlation. A frame that jumps more than SPIKE semitones from both its
+   neighbours goes, as does anything further than RANGE from the speaker's
+   median, which no spoken phrase reaches. */
+const INTONATION_SPIKE = 3;
+const INTONATION_RANGE = 8;
+
+function cleanSemitones(contour) {
+  const semis = relativeSemitones(contour ?? []);
+  return semis.map((v, i) => {
+    if (v == null || Math.abs(v) > INTONATION_RANGE) return null;
+    const before = semis[i - 1], after = semis[i + 1];
+    const far = (n) => n == null || Math.abs(n - v) > INTONATION_SPIKE;
+    return far(before) && far(after) && (before != null || after != null) ? null : v;
+  });
+}
+
+export function alignedContours(modelPitch, youPitch, points = INTONATION_POINTS) {
+  const span = (contour) => {
+    const semis = cleanSemitones(contour);
+    const first = semis.findIndex((v) => v != null);
+    if (first < 0) return [];
+    let last = semis.length - 1;
+    while (semis[last] == null) last--;
+    return semis.slice(first, last + 1);
+  };
+  const model = span(modelPitch), you = span(youPitch);
+  if (!model.length || !you.length) return null;
+  return { model: resample(model, points), you: resample(you, points) };
+}
+
+export function intonationScore(modelPitch, youPitch) {
+  const aligned = alignedContours(modelPitch, youPitch);
+  if (!aligned) return null;
+  const pairs = aligned.model
+    .map((m, i) => [m, aligned.you[i]])
+    .filter(([m, y]) => m != null && y != null);
+  if (pairs.length < INTONATION_MIN_OVERLAP) return null;
+  const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const mm = mean(pairs.map(([m]) => m)), my = mean(pairs.map(([, y]) => y));
+  let cov = 0, vm = 0, vy = 0;
+  for (const [m, y] of pairs) {
+    cov += (m - mm) * (y - my);
+    vm += (m - mm) ** 2;
+    vy += (y - my) ** 2;
+  }
+  if (!(vm > 0) || !(vy > 0)) return 0;
+  const r = cov / Math.sqrt(vm * vy);
+  return Math.round(100 * Math.max(0, Math.min(1, r / INTONATION_FULL)));
+}
+
 function drawPitch(canvas) {
   const height = 130;
   const ctx = prepare(canvas, height);
   if (!ctx) return;
 
-  const points = 160;
-  const model = resample(relativeSemitones(state.modelAnalysis?.pitch ?? []), points);
-  const you = resample(relativeSemitones(state.attemptAnalysis?.pitch ?? []), points);
+  // Lined up as the Melody score lines them up: each from its first voiced
+  // frame to its last.
+  const aligned = alignedContours(state.modelAnalysis?.pitch, state.attemptAnalysis?.pitch, 160);
+  const model = aligned?.model ?? resample(relativeSemitones(state.modelAnalysis?.pitch ?? []), 160);
+  const you = aligned?.you ?? resample(relativeSemitones(state.attemptAnalysis?.pitch ?? []), 160);
   const voiced = [...model, ...you].filter((v) => v != null);
 
   if (!voiced.length) {

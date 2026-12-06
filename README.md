@@ -163,17 +163,19 @@ A few things worth knowing:
 The score comes from Azure's pronunciation assessment — the same speech
 recognition tech call centres use, pointed at your Spanish.
 
-**The number is your weakest word, not your average.** Azure will happily hand
-back 93 for a phrase with one word mangled in the middle of it, because all of
-its own scores are averages — and the man behind the counter doesn't average
-you, he hears the word you got wrong. So the big number is the lowest word in
-the phrase, and a word that didn't come out at all counts as zero. It says
-underneath which word it was.
+**The number is the whole phrase.** It is the average of your words — a word
+that didn't come out at all counts as zero — with your **melody** counting for
+a fifth: how closely your voice rises and falls where the native speaker's
+does. You don't have to sound as high or as low as them, or swing as far; it
+is the shape that counts. Under the dial, *Words* and *Melody* are the two
+halves, and the line beneath names your weakest word — the one to work on.
+Tap a tinted word for the *sounds* inside it.
 
-That makes it a harder number than it looks: **90 means every single word
-cleared 90**, and 75 means every word cleared 75. Azure's own averages are
-still there in small print beside the dial if you want to see the flattering
-version. Tap a tinted word for the *sounds* inside it.
+90 is really good; 75 is understandable. Four goes at 75 or more turn a card
+into a memory question, and Review counts a day under 75 as a miss.
+
+The *Intonation* panel under the waveforms draws the two melodies — green
+for the native speaker, blue for you — and that is what Melody is scored on.
 
 The waveforms underneath show rhythm: if your bar is much longer than the
 model's, you're leaving gaps between words that Spanish doesn't have.

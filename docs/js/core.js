@@ -13,10 +13,9 @@ const toastEl = document.getElementById("toast");
 
 export const player = new Player();
 
-/* Bands over the weakest word in the attempt, not over any of Azure's
-   aggregates — see `attemptScore` in store.js. They read low and they are not:
-   PASS_GREAT means *every word in the phrase* cleared 90, which is meant to be
-   hard. Xerra's GOOD/OK are the same two numbers; keep them in step. */
+/* Bands over the phrase score — the mean of the words with the melody at a
+   fifth; see `attemptScore` in store.js. Until v76 they were over the
+   weakest word; the numbers stayed and the score under them got kinder. */
 export const PASS_GREAT = 90;
 export const PASS_OK = 75;
 
