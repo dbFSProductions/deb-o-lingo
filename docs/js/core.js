@@ -13,9 +13,9 @@ const toastEl = document.getElementById("toast");
 
 export const player = new Player();
 
-/* Bands over the phrase score — the mean of the words with the melody at a
-   fifth; see `attemptScore` in store.js. Until v76 they were over the
-   weakest word; the numbers stayed and the score under them got kinder. */
+/* Bands over the phrase score — each word by its sounds, the mean of the
+   words, a poor melody costing a little; see `attemptScore` in store.js.
+   Until v76 they were over the weakest word; the numbers stayed. */
 export const PASS_GREAT = 90;
 export const PASS_OK = 75;
 

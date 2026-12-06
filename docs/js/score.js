@@ -1,6 +1,6 @@
 // After an attempt: the comparison, the score card, and the waveform and pitch canvases.
 
-import { attemptScore, settings, wordsScore } from "./store.js";
+import { MELODY_FREE, attemptScore, settings, wordScore, wordsScore } from "./store.js";
 import { relativeSemitones, resample } from "./audio.js";
 import { scoring } from "./speech.js";
 import { PASS_GREAT, PASS_OK, PLAY_SVG, esc, player, sayAloud, scoreClass, scoreColour, state, stripTrailingStop, view } from "./core.js";
@@ -61,13 +61,14 @@ function renderScore(attempt) {
   const circumference = 2 * Math.PI * 30;
   const dash = (score / 100) * circumference;
 
-  /* The dial is the whole phrase: the words on average, with the melody at a
-     fifth (`attemptScore`). The verdict talks about the phrase. */
+  /* The dial is the whole phrase: each word by its sounds, the words on
+     average, a melody under 60 costing a little (`attemptScore`). The
+     verdict talks about the phrase. */
   // When the words are there and the tune is not, say that rather than
   // pointing at words that are already green.
   const words = wordsScore(attempt);
   const tuneIsTheGap =
-    typeof attempt.intonation === "number" && words >= PASS_GREAT && attempt.intonation < PASS_OK;
+    typeof attempt.intonation === "number" && words >= PASS_GREAT && attempt.intonation < MELODY_FREE;
   const verdict = tuneIsTheGap && score < PASS_GREAT
     ? "The words are there — now copy the tune. Open Intonation and follow the green line."
     : score >= 95
@@ -101,7 +102,7 @@ function renderScore(attempt) {
   const chips = attempt.words
     .map(
       (word, i) =>
-        `<button class="chip ${scoreClass(word.score)}" data-word="${i}">${esc(word.word)}</button>`
+        `<button class="chip ${scoreClass(wordScore(word))}" data-word="${i}">${esc(word.word)}</button>`
     )
     .join("");
 
@@ -111,7 +112,7 @@ function renderScore(attempt) {
      lowest score is named, or none when more than three are (the whole
      phrase is then the finding). From Xerra. */
   const scored = attempt.words
-    .map((word) => ({ ...word, score: word.errorType === "Omission" ? 0 : word.score }))
+    .map((word) => ({ ...word, score: wordScore(word) }))
     .filter((word) => typeof word.score === "number");
   const lowest = scored.length ? Math.min(...scored.map((word) => word.score)) : null;
   const tied = lowest === null || lowest >= PASS_GREAT ? [] : scored.filter((word) => word.score === lowest);
@@ -273,8 +274,9 @@ function drawWave(canvas, envelope, colourVar) {
 /* ---------------------------------------------------------------- intonation
 
    How closely the rise and fall of her take follows the model's: 0–100, or
-   null when either clip has too little voiced sound to say. It is a fifth of
-   the phrase score (`attemptScore` in store.js) and the Melody sub-score.
+   null when either clip has too little voiced sound to say. It is the Melody
+   sub-score, and below MELODY_FREE it takes a little off the phrase score
+   (`attemptScore` in store.js).
 
    Each contour is put in semitones from its own speaker's median, so a voice
    pitched higher or lower is not marked down, and cut to the stretch from its
@@ -284,11 +286,13 @@ function drawWave(canvas, envelope, colourVar) {
    where the model rises and a fall where it falls is the whole of it for a
    beginner, and a smaller swing than a native's is not wrong. A correlation
    of INTONATION_FULL or better is 100, none or negative is 0, linear between.
+   Since v77 it only takes points off, below MELODY_FREE (store.js).
    A flat, sing-song or upside-down line correlates with nothing and scores
    low; that is the point.
 
    It is rough: a pitch tracker on a phone recording, compared without lining
-   syllables up. Hence a fifth of the score and not more. */
+   syllables up — on real takes a best effort read anywhere from 49 to 100.
+   Hence it can cost a little and never give. */
 const INTONATION_POINTS = 60;
 const INTONATION_FULL = 0.8;
 const INTONATION_MIN_OVERLAP = 12;
