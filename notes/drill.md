@@ -51,6 +51,9 @@ on the card.
 
 ## The score is your weakest word
 
+*Replaced at v76 by the phrase score — see the end of this file. Kept as the
+reasoning it was.*
+
 Azure has no strictness setting worth having, and every number it returns is
 an aggregate. `pronunciationScore` is the worst: for a read phrase in a locale
 without prosody assessment — which is every locale but en-US, so es-ES too —
@@ -184,3 +187,73 @@ the setting; at level two `#show-me` stands with no `#listen`, writing it
 prints no *Shown, not remembered*, and Show me keeps the box and brings
 Listen back; on `pasado-1` the gate comes first and `.aspect-why` waits for
 the answer.
+
+---
+
+## The phrase score: words averaged, melody a fifth (v76)
+
+The weakest-word score above was right about Azure and wrong for Deb. One
+stubborn sound failed a whole card every time, the dial sat in the 60s and
+70s while most of what she said was good, and she was getting disheartened.
+Asked for: *"something more reflective of how she is doing with the whole
+phrase — good words and good intonation all count."* Xerra keeps the weakest
+word; this is Deb-o-lingo's own.
+
+`attemptScore` in store.js is now `0.8 · words + 0.2 · melody`:
+
+- **words** (`wordsScore`) — the mean of Azure's per-word accuracy, a word
+  marked `Omission` counting zero. A mangled word in five costs a fifth of its
+  shortfall, not the whole card. Azure's aggregates are still the fallback for
+  an attempt with no words.
+- **melody** (`attempt.intonation`, from `intonationScore` in score.js) — how
+  closely her pitch line follows the model's. Computed once, when the attempt
+  is scored, against the model clip she heard, and stored on the attempt. Null
+  when either clip has too little voiced sound or there was no model clip (the
+  phone's own voice cannot be analysed); the score is then the words alone.
+  Every attempt before v76 has no melody and is read on its words.
+
+The bands did not move: 90 / 75 (`PASS_GREAT` / `PASS_OK`, `RECALL_PASS`).
+The user chose that Level two and Review read the new score too, so the
+whole history was re-read the kinder way on the day it shipped: some cards
+will have reached Level two at once, and fewer days count as misses.
+
+**How the melody is measured.** Each contour in semitones from its own
+speaker's median (a higher or lower voice is not marked down); single-frame
+spikes more than 3 st from both neighbours and anything beyond 8 st from the
+median dropped (the tracker throws octave errors at syllable edges, +17 st on
+the synthetic phrase, and one swamped the correlation: a monotone scored 100
+before this); each cut to its first-to-last voiced frame (so a late start does
+not shift her line); both stretched to 60 points; Pearson correlation over the
+points where both are voiced, at least 12. r ≥ 0.8 is 100, r ≤ 0 is 0, linear
+between. Shape, not size: a smaller swing than a native's is not wrong for a
+beginner. The Intonation panel draws the two lines aligned the same way, so
+what she sees is what is scored.
+
+Calibrated on the synthetic statement (F0 110 → 150 → 95 Hz) against itself
+in other forms:
+
+| her take | melody |
+|---|---|
+| same tune, 5× quieter | 100 |
+| voice 1.4× higher | 100 |
+| 30% slower | 100 |
+| starts 0.6 s late | 100 |
+| half the swing | 100 |
+| monotone (± 3% jitter) | 0 |
+| upside down | 0 |
+| rises at the end, like a question | 55 |
+| falls steadily throughout | 73 |
+
+It is rough: a pitch tracker on a phone recording, no syllable alignment, and
+never tried on a real voice. Hence a fifth and not more. If it misjudges her,
+`INTONATION_FULL` (0.8) is the lever, then `WORDS_WEIGHT`.
+
+**The card.** Under the dial: *Words* and *Melody*, then Azure's sub-scores.
+The weakest word is named only when it is under 90, as the one to work on.
+When the words are at 90+ and the melody under 75, the verdict says to copy
+the tune rather than pointing at words that are already green. The *¡Bien!*
+banner no longer says "the tinted words".
+
+Pronunciation Pro still reads Azure's blend; nothing about it changed.
+`tools/checks/phrase-score.js` covers the sums, the calibration above and two
+goes through the drill with a synthetic model clip.

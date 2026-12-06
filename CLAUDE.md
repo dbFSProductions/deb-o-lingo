@@ -173,8 +173,10 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
 
 Each has a full argument in `notes/`. Do not reverse one without reading it.
 
-- **The score is the weakest word in the attempt** (`attemptScore`), not any
-  Azure aggregate. Pronunciation Pro alone reads Azure's blend, by request.
+- **The score is the whole phrase** (`attemptScore`): the mean of the words
+  (an omission is zero) with the melody at a fifth. It was the weakest word
+  until v76; Deb was disheartened. Xerra keeps the weakest word.
+  Pronunciation Pro alone reads Azure's blend, by request. `notes/drill.md`.
 - **Nothing is locked.** Ticks and the streak record; they never gate.
 - **Only spoken attempts count.** A typed go in quiet mode, a story and a
   round of Match write no attempt. Level two and Review are read off attempts.
@@ -220,6 +222,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   cards put aside, and the top-up.
 - `pitch-quiet.js`: a quiet take still draws the blue intonation line
   (a fake microphone playing a synthetic phrase).
+- `phrase-score.js`: the phrase score's sums, the melody measure on
+  synthetic tunes, and two goes in the drill with a synthetic model clip.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -258,7 +262,7 @@ as it was written at the time, newest additions at the end.
 | `notes/home-and-navigation.md` | The header, the eight tiles, the path, sections, list colours, page heads. |
 | `notes/content.md` | `COURSE` and `STORIES`: ids, lesson size, focusNotes, the units. |
 | `notes/data-and-editing.md` | The stores, overrides, `decorate()`, deleting, the editor and its AI rebuild. |
-| `notes/drill.md` | The drill card, the ask panel and kept notes, the weakest-word score, level two, quiet mode. |
+| `notes/drill.md` | The drill card, the ask panel and kept notes, the phrase score and its melody, level two, quiet mode. |
 | `notes/grammar.md` | El pasado: the dot-or-line gate, its colours, its sentences. |
 | `notes/vocab-pictures.md` | Palabras, Add a word, keyword pictures, drawings, gender, Imagine it again. |
 | `notes/replies-and-add.md` | Replies, the composer, the Add review. |
@@ -279,7 +283,7 @@ state below changed, update this one.
 
 ## State
 
-- **v75 / `debolingo-v75`** — `js/version.js` first, `sw.js` second.
+- **v76 / `debolingo-v76`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -315,4 +319,7 @@ state below changed, update this one.
 - v75: the blue intonation line draws on quiet takes — the pitch
   tracker's loudness gate is relative to the clip, not fixed. From Xerra's
   v152. `notes/audio.md`.
+- v76: the score is the whole phrase — the words averaged, the melody (how
+  her rise and fall follows the model's) a fifth. Level two and Review read
+  it, bands unchanged. `notes/drill.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.

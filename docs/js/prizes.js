@@ -17,7 +17,7 @@ import { render } from "./app.js";
      wins the week; a month with no more than four days off wins the month;
      three winning months in a row is the rung above that.
    - Pronunciation Pro. Azure's own blended score — the small "Azure" number
-     beside the dial, not the weakest word the dial shows — over 70, 80, 90
+     beside the dial, not the phrase score the dial shows — over 70, 80, 90
      and 100, one attempt, each medal won once.
    - Match. English to Spanish, six pairs a round, any card in the app, and
      medals for the number of pairs matched over all time. It has The Past's
@@ -306,7 +306,7 @@ export function renderPrizes() {
       </div>
       <p class="prize-stat">${PRO_TIERS.map((tier) => `over ${tier}: <strong>${pro.counts[tier]}</strong>`).join(" · ")}</p>
       <p class="tiny muted" style="margin:10px 0 0">Azure's own blended score for one attempt — the small <em>Azure</em> number beside
-        the dial, not the weakest-word score the dial shows. Each medal is won once, the first time you clear it.</p>
+        the dial, not the phrase score the dial shows. Each medal is won once, the first time you clear it.</p>
     </div>
 
     <div class="list-banner" style="--hue:var(--gold);--hue-dark:var(--gold-dark);--hue-on:#4b4b4b">

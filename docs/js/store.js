@@ -331,34 +331,42 @@ function writeJSON(key, value) {
   }
 }
 
-/* The one number the app shows and judges by: Deb's weakest word.
+/* The one number the app shows and judges by: how the whole phrase went.
 
-   Every aggregate Azure hands back is generous. `pronunciationScore` is the
-   worst of them — for a read phrase in a locale without prosody assessment
-   (which is every locale but en-US, so es-ES too) it is
-   `0.6·s0 + 0.2·s1 + 0.2·s2` over accuracy, fluency and completeness sorted
-   lowest first, and completeness is 100 whenever you say all the words while
-   fluency on a five-word phrase is nearly always 95+, so two of the three
-   slots are pinned near the top. AccuracyScore is generous too, because it is
-   a mean over the phrase: say four words well and mangle the fifth and it
-   barely moves.
+   Until v76 it was the weakest word — one stubborn sound failed the whole
+   card, every time, and Deb was disheartened by numbers that never moved
+   while most of what she said was right. It is now:
 
-   The doorman doesn't average her. He hears the word she got wrong. So the
-   score is the lowest word in the phrase, and a word Azure marks as omitted
-   scores zero — not saying it is the worst way of saying it.
+   - the mean of Azure's per-word accuracy, a word Azure marks as omitted
+     counting zero (not saying it is still the worst way of saying it), and
+   - when the go has one, its melody (`attempt.intonation`, 0–100, from
+     `intonationScore` in score.js: how closely her rise and fall follows the
+     model's) at a fifth: 0.8 · words + 0.2 · melody.
 
-   Word detail has been stored on every scored attempt since the first version,
-   so this reads back over the whole history without a migration. The
+   An attempt without a melody reading — every one before v76, and any go
+   whose model was the phone's own voice — is scored on its words alone. Word
+   detail has been stored on every scored attempt since the first version, so
+   the whole history is read the new way with no migration. Azure's
    aggregates are the fallback for an attempt that somehow has no words.
 
-   Same function, same fallbacks as Xerra's. Keep them in step. */
-export function attemptScore(attempt) {
-  const words = attempt?.words ?? [];
-  const scores = words
+   The score card still names the weakest word, as the one to work on.
+
+   Xerra keeps the weakest word. This one is deliberately Deb-o-lingo's own. */
+export const WORDS_WEIGHT = 0.8;
+
+export function wordsScore(attempt) {
+  const scores = (attempt?.words ?? [])
     .map((word) => (word.errorType === "Omission" ? 0 : word.score))
     .filter((score) => typeof score === "number");
-  if (scores.length) return Math.min(...scores);
+  if (scores.length) return scores.reduce((a, b) => a + b, 0) / scores.length;
   return attempt?.accuracy ?? attempt?.overall ?? null;
+}
+
+export function attemptScore(attempt) {
+  const words = wordsScore(attempt);
+  if (words == null) return null;
+  const melody = attempt?.intonation;
+  return typeof melody === "number" ? WORDS_WEIGHT * words + (1 - WORDS_WEIGHT) * melody : words;
 }
 
 export function uid() {
