@@ -1,9 +1,9 @@
 // After an attempt: the comparison, the score card, and the waveform and pitch canvases.
 
-import { attemptScore, wordsScore } from "./store.js";
+import { attemptScore, settings, wordsScore } from "./store.js";
 import { relativeSemitones, resample } from "./audio.js";
 import { scoring } from "./speech.js";
-import { PASS_GREAT, PASS_OK, esc, player, scoreClass, scoreColour, state, view } from "./core.js";
+import { PASS_GREAT, PASS_OK, PLAY_SVG, esc, player, sayAloud, scoreClass, scoreColour, state, stripTrailingStop, view } from "./core.js";
 
 export function renderComparison() {
   const attempt = state.attempt;
@@ -105,11 +105,19 @@ function renderScore(attempt) {
     )
     .join("");
 
-  // The reddest chip is named under the dial as the one to work on.
-  // Only worth naming when it is short of great; five 95s have no weakest word.
-  const weakest = attempt.words
-    .filter((word) => word.errorType === "Omission" || (typeof word.score === "number" && word.score < PASS_GREAT))
-    .sort((a, b) => (a.errorType === "Omission" ? 0 : a.score) - (b.errorType === "Omission" ? 0 : b.score))[0];
+  /* The weakest word, named under the dial as the one to work on, with a
+     button to hear it on its own. Only when it is short of great — five 95s
+     have no weakest word — and a tie is not a finding: every word on the
+     lowest score is named, or none when more than three are (the whole
+     phrase is then the finding). From Xerra. */
+  const scored = attempt.words
+    .map((word) => ({ ...word, score: word.errorType === "Omission" ? 0 : word.score }))
+    .filter((word) => typeof word.score === "number");
+  const lowest = scored.length ? Math.min(...scored.map((word) => word.score)) : null;
+  const tied = lowest === null || lowest >= PASS_GREAT ? [] : scored.filter((word) => word.score === lowest);
+  const weakest = tied.length > 3 ? [] : tied;
+  const omitted = weakest.length > 0 && weakest.every((word) => word.errorType === "Omission");
+  const weakestNames = weakest.map((word) => `“${esc(word.word)}”`).join(" and ");
 
   return `
     <div class="card">
@@ -134,15 +142,52 @@ function renderScore(attempt) {
 
       ${attempt.transcript ? `<p class="tiny muted" style="margin-top:12px">Heard: ${esc(attempt.transcript)}</p>` : ""}
       ${
-        weakest
+        weakest.length
           ? `<p class="tiny muted" style="margin-top:6px">${
-              weakest.errorType === "Omission"
-                ? `“${esc(weakest.word)}” didn't come out at all — that's the one to work on`
-                : `Your weakest word was “${esc(weakest.word)}”`
-            }. Tap a chip for its sounds.</p>`
+              omitted
+                ? `${weakestNames} didn't come out at all — that's the one to work on`
+                : `Your weakest word${weakest.length > 1 ? "s were" : " was"} ${weakestNames}`
+            }. Hear ${weakest.length > 1 ? "them" : "it"} on ${weakest.length > 1 ? "their" : "its"} own, or tap a chip for its sounds.</p>
+            ${wordSayRow(weakest.map((word) => word.word))}`
           : ""
       }
     </div>`;
+}
+
+/* Hear one word on its own. In Xerra, asked for from the phone: *"one word
+   in the sentence is marking me down so I just want to hear that word to get
+   it right next time."* Listen plays the whole phrase, and the word she needs
+   is a fifth of a second somewhere inside it. So the weakest word gets a play
+   button under the dial, and every chip's sound box gets one, with Slow
+   beside it — the two speeds Listen offers.
+
+   The word is synthesised on its own, not cut out of the model clip: Azure's
+   word timings are for her recording, and the model's are not returned. It
+   is cached like any other line, so a second tap costs nothing. A word said
+   alone is its full form, a touch fuller than inside the sentence, which is a
+   fair thing to copy from anyway. Ported from Xerra. */
+function wordSayRow(words, { slow = false } = {}) {
+  const buttons = words
+    .map(
+      (word) =>
+        `<button class="say-word" data-say-word="${esc(word)}" aria-label="Hear ${esc(word)}">${PLAY_SVG}${esc(word)}</button>`
+    )
+    .join("");
+  const slowButton =
+    slow && words.length === 1
+      ? `<button class="say-word" data-say-word="${esc(words[0])}" data-rate="slow" aria-label="Hear ${esc(words[0])} slowly">${PLAY_SVG}Slow</button>`
+      : "";
+  return `<div class="word-say">${buttons}${slowButton}</div>`;
+}
+
+function wireWordSay(root) {
+  root?.querySelectorAll("[data-say-word]").forEach((button) =>
+    button.addEventListener("click", () =>
+      sayAloud(button, stripTrailingStop(button.dataset.sayWord), "Couldn't play that word.", {
+        rate: button.dataset.rate === "slow" ? settings.slowRate : 1,
+      })
+    )
+  );
 }
 
 export function wireComparison() {
@@ -156,27 +201,31 @@ export function wireComparison() {
     if (state.attemptBlob) player.play(state.attemptBlob).catch(() => {});
   });
   document.getElementById("pitch-details")?.addEventListener("toggle", drawCanvases);
+  wireWordSay(view.querySelector(".score-head")?.parentElement);
 
   view.querySelectorAll("[data-word]").forEach((chip) =>
     chip.addEventListener("click", () => {
       const word = state.attempt.words[Number(chip.dataset.word)];
       const box = document.getElementById("phoneme-detail");
-      if (!word?.phonemes?.length) {
-        box.innerHTML = `<p class="tiny muted" style="margin-top:10px">No sound-level detail for this word.</p>`;
-        return;
-      }
-      box.innerHTML = `
-        <div class="phoneme-box">
-          <div class="tiny muted" style="margin-bottom:6px">Sounds in “${esc(word.word)}”</div>
-          ${word.phonemes
-            .map(
-              (p) =>
-                `<span class="phoneme"><code>${esc(p.phoneme)}</code><span style="color:${scoreColour(
-                  p.score
-                )}">${p.score == null ? "" : Math.round(p.score)}</span></span>`
-            )
-            .join("")}
-        </div>`;
+      if (!word) return;
+      // The play buttons are there whether or not Azure gave the word any
+      // sounds: hearing it is the point of tapping it.
+      const say = wordSayRow([word.word], { slow: true });
+      box.innerHTML = word.phonemes?.length
+        ? `<div class="phoneme-box">
+             <div class="tiny muted" style="margin-bottom:6px">Sounds in “${esc(word.word)}”</div>
+             ${word.phonemes
+               .map(
+                 (p) =>
+                   `<span class="phoneme"><code>${esc(p.phoneme)}</code><span style="color:${scoreColour(
+                     p.score
+                   )}">${p.score == null ? "" : Math.round(p.score)}</span></span>`
+               )
+               .join("")}
+             ${say}
+           </div>`
+        : `<div class="phoneme-box"><p class="tiny muted" style="margin:0">No sound-level detail for “${esc(word.word)}”.</p>${say}</div>`;
+      wireWordSay(box);
     })
   );
 }
@@ -291,7 +340,10 @@ export function intonationScore(modelPitch, youPitch) {
     vm += (m - mm) ** 2;
     vy += (y - my) ** 2;
   }
-  if (!(vm > 0) || !(vy > 0)) return 0;
+  // A model with no rise and fall gives nothing to copy: no reading. Her
+  // line flat against a moving model is a reading, and it is zero.
+  if (!(vm > 0)) return null;
+  if (!(vy > 0)) return 0;
   const r = cov / Math.sqrt(vm * vy);
   return Math.round(100 * Math.max(0, Math.min(1, r / INTONATION_FULL)));
 }

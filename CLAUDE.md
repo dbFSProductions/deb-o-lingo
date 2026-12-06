@@ -224,6 +224,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   (a fake microphone playing a synthetic phrase).
 - `phrase-score.js`: the phrase score's sums, the melody measure on
   synthetic tunes, and two goes in the drill with a synthetic model clip.
+- `word-say.js`: the hear-one-word buttons under the dial and in a chip's
+  box, pressed, against a fake synthesiser that logs what it said.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -283,7 +285,7 @@ state below changed, update this one.
 
 ## State
 
-- **v76 / `debolingo-v76`** — `js/version.js` first, `sw.js` second.
+- **v77 / `debolingo-v77`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -322,4 +324,6 @@ state below changed, update this one.
 - v76: the score is the whole phrase — the words averaged, the melody (how
   her rise and fall follows the model's) a fifth. Level two and Review read
   it, bands unchanged. `notes/drill.md`.
+- v77: the weakest words under the dial, and every chip's sounds box, can
+  be played on their own (and Slow). From Xerra. `notes/drill.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.

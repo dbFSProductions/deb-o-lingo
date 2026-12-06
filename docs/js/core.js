@@ -228,7 +228,7 @@ export function armDelete(button, armedLabel, onConfirm) {
    text if there is a key and the browser voice if there isn't. The busy flag
    is on the button rather than shared, because several of these sit on one
    screen at once. */
-export async function sayAloud(button, text, failed = "Couldn't play that.") {
+export async function sayAloud(button, text, failed = "Couldn't play that.", { rate = 1 } = {}) {
   if (!text.trim()) return;
   player.stop();
   browserSpeech.stop();
@@ -237,8 +237,8 @@ export async function sayAloud(button, text, failed = "Couldn't play that.") {
   button.classList.add("busy");
   try {
     const blob = await speech.modelAudio({ text, language: COURSE_LANGUAGE }, settings);
-    if (blob) await player.play(blob);
-    else if (browserSpeech.available(COURSE_LANGUAGE)) browserSpeech.speak(text, COURSE_LANGUAGE, { onSilent: noVoice });
+    if (blob) await player.play(blob, { rate });
+    else if (browserSpeech.available(COURSE_LANGUAGE)) browserSpeech.speak(text, COURSE_LANGUAGE, { rate, onSilent: noVoice });
     else noVoice();
   } catch {
     toast(failed);

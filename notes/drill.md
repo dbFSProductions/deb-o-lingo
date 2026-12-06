@@ -257,3 +257,31 @@ banner no longer says "the tinted words".
 Pronunciation Pro still reads Azure's blend; nothing about it changed.
 `tools/checks/phrase-score.js` covers the sums, the calibration above and two
 goes through the drill with a synthetic model clip.
+
+---
+
+## Hear one word (v77, from Xerra)
+
+Asked for from the phone, because fin·o·lingo has it: the words that marked
+her down can be played on their own. Under the dial, the weakest word (or
+words) gets a play button beside its name; tapping a chip opens its sounds
+box with a play button and *Slow* (at `settings.slowRate`), whether or not
+Azure gave the word any sounds.
+
+The word is synthesised on its own through `sayAloud` (which now takes an
+optional `{ rate }`), not cut out of the model clip — Azure's word timings
+are for her recording, not the model's — and cached like any line, so a
+second tap is free. A word said alone is its full form, a touch fuller than
+inside the sentence. Trailing punctuation is stripped before it is said.
+
+Which words are named came over from Xerra with it: only a word under 90
+(`PASS_GREAT`) is named at all, every word on the lowest score is named
+rather than the first of them, and none when more than three tie — the
+whole phrase is then the finding.
+
+Also: `intonationScore` now returns null, not 0, when the model's own line
+is flat — there is nothing to copy, so it is no reading, and the score is the
+words alone. (A real voice is never flat; the checks' tone model was.)
+
+`tools/checks/word-say.js` presses the buttons against a fake Azure that
+writes down what it was asked to synthesise and spies on playback rate.
