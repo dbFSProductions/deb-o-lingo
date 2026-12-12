@@ -181,3 +181,24 @@ app shares. Ported here, the high-priority ones only:
 
 Checked by `tools/checks/review-fixes.js`, headless in Chromium against a fake
 Azure and a stubbed Worker; not tried on a phone.
+
+## v80: Codex's review of the v79 port (December 2026)
+
+Codex read the merged port and found what Xerra itself had not been asked:
+
+- **A backup from a sister app replaced this one's library.** The four apps
+  keep much the same fields, so nothing told one app's file from another's.
+  A backup now carries `app` (the storage prefix, `debolingo`) and `format`
+  (1). A file naming another app is refused by name; an untagged one shaped
+  like fin·o·lingo's (`phrases`) is refused too; an untagged one of this
+  app's shape is accepted — every backup before v80 is one — but the
+  Replace sheet says the file can't say where it came from. A newer format
+  is refused with "update first". Xerra does the same from its v184.
+- **A take finished after Next was filed against the next card.** The port
+  of Xerra's v182 fix: `toggleRecording` reads the card, the question's
+  state and the model's melody before awaiting Stop; `handleRecording`
+  files and scores the take under its own card and only touches the screen
+  if that card is still showing.
+
+Pinned in `tools/checks/codex-review.js`, which fails on v79 for every
+finding above.

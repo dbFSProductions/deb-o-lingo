@@ -233,6 +233,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `review-fixes.js`: the fixes from Xerra's reviews — the mic on a second
   tap, restore against the real storage quota, a refused save, the restore
   sheet, the cache filter.
+- `codex-review.js`: Codex's review of that port — a backup names its app and
+  a sister app's is refused, a take finished after Next stays with its card.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -292,7 +294,7 @@ state below changed, update this one.
 
 ## State
 
-- **v79 / `debolingo-v79`** — `js/version.js` first, `sw.js` second.
+- **v80 / `debolingo-v80`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -339,4 +341,8 @@ state below changed, update this one.
   longer leaves the mic open; a backup is checked whole, Settings shows what
   a restore replaces, and one that fails part way is rolled back; a refused
   save is toasted; the service worker clears only `debolingo-*` caches. `notes/project.md`.
+- v80: Codex's review of v79 — a backup says which app wrote it, and
+  a sister app's (or fin·o·lingo's) is refused; an untagged one is accepted
+  with a warning on the sheet. A take finished after Next is filed and
+  scored against its own card. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
