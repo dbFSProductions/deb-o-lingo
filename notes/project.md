@@ -154,3 +154,30 @@ one module per page, the way Xerra's was at its v130, with the same tool
   ESLint `no-undef`, a line-for-line comparison against the old file, and an
   upgrade from v61 with its service worker installed, then offline. All of it
   headless, with Azure faked and the Worker stubbed.
+
+---
+
+## v79: fixes from Xerra's code reviews (December 2026)
+
+Two outside reviews of Xerra (its `notes/reviews/`) found bugs in code this
+app shares. Ported here, the high-priority ones only:
+
+- **The microphone.** `Recorder.start()` could not be cancelled while it
+  waited for the mic, and `stopEverything` cancelled only a recorder already
+  recording — so a second tap on Record, or leaving the page, during that wait
+  left a live mic with nothing pointing at it. `audio.js`'s Recorder is
+  Xerra's again (verbatim, as the file is meant to be); `stopEverything`
+  cancels a starting recorder; the drill passes over the AbortError.
+- **Backup and saves.** `writeJSON` swallowed a full phone with a console
+  warning, and `importJSON` checked only that the lists were lists, then wrote
+  key after key — a failure part way left half a library and said
+  "Imported.". Now: `backupProblem` checks every record first; Settings shows
+  the counts with Replace / Cancel; a failed write rolls every `debolingo.*` key
+  back (all of them, since a key the import created can hold the room the old
+  data needs) and reads it back; a refused save is toasted once a minute.
+- **The service worker** deleted every cache on the origin but its own —
+  the sister apps' too, against rule 10. It now deletes only `debolingo-*`.
+- Download all lesson audio needed nothing: this app has no ElevenLabs voices.
+
+Checked by `tools/checks/review-fixes.js`, headless in Chromium against a fake
+Azure and a stubbed Worker; not tried on a phone.

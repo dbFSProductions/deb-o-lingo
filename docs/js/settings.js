@@ -2,12 +2,12 @@
 
 import { COURSE_LANGUAGE, LESSONS, STORIES, STORY_TIERS } from "./content.js";
 import {
-  library, settings, progress, audioStore, VOICES, RECALL_AFTER, MONTH_MISSES, PRO_TIERS,
+  library, settings, progress, audioStore, VOICES, RECALL_AFTER, MONTH_MISSES, PRO_TIERS, RestoreFailed,
 } from "./store.js";
 import { speech } from "./speech.js";
 import { cardAssistant } from "./card-assistant.js";
 import { VERSION } from "./version.js";
-import { REVIEW_CAP, esc, homeLink, toast, view } from "./core.js";
+import { REVIEW_CAP, esc, homeLink, toast, view, openSheet, closeSheet } from "./core.js";
 import { render } from "./app.js";
 
 // ---------------------------------------------------------------- settings
@@ -244,16 +244,48 @@ export function renderSettings() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
+  /* A restore replaces everything, so it says what it will replace first
+     (from Xerra's v181): the file is read and checked, the counts shown, and
+     nothing changes until Replace. One that fails part way is rolled back by
+     `importJSON`, and the page reloads to read the library as it was. */
   document.getElementById("s-import").onchange = async (event) => {
-    const file = event.target.files?.[0];
+    const input = event.target;
+    const file = input.files?.[0];
+    input.value = ""; // so the same file can be picked again
     if (!file) return;
+    let parsed;
     try {
-      library.importJSON(await file.text());
-      toast("Imported.");
-      render();
+      parsed = library.parseBackup(await file.text());
     } catch (error) {
       toast(`Import failed: ${error.message}`);
+      return;
     }
+    const count = (list) => (Array.isArray(list) ? list.length : 0);
+    openSheet(
+      "Replace everything?",
+      `<p>This replaces what is on the phone with the file.</p>
+       <p class="small" id="import-counts">
+         Own phrases: <b>${library.customPhrases.length}</b> now → <b>${count(parsed.customPhrases)}</b><br>
+         Recordings: <b>${library.attempts.length}</b> now → <b>${count(parsed.attempts)}</b>
+       </p>
+       <div class="btn-row">
+         <button class="btn" data-close-sheet>Cancel</button>
+         <button class="btn btn-danger" id="import-go">Replace</button>
+       </div>`
+    );
+    document.getElementById("import-go").onclick = (go) => {
+      go.target.disabled = true;
+      try {
+        library.importJSON(parsed);
+        closeSheet();
+        toast("Imported.");
+        render();
+      } catch (error) {
+        closeSheet();
+        toast(`Import failed: ${error.message}`);
+        if (error instanceof RestoreFailed) setTimeout(() => location.reload(), 2500);
+      }
+    };
   };
 
   showUsage();
