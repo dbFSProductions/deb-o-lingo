@@ -230,6 +230,9 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   three ways (best effort, guiri, impression), kept in `fixtures/`.
 - `word-say.js`: the hear-one-word buttons under the dial and in a chip's
   box, pressed, against a fake synthesiser that logs what it said.
+- `review-fixes.js`: the fixes from Xerra's reviews — the mic on a second
+  tap, restore against the real storage quota, a refused save, the restore
+  sheet, the cache filter.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -289,7 +292,7 @@ state below changed, update this one.
 
 ## State
 
-- **v77 / `debolingo-v77`** — `js/version.js` first, `sw.js` second.
+- **v79 / `debolingo-v79`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -332,4 +335,8 @@ state below changed, update this one.
   tested against real takes in a guiri accent (`score-accents.js`). The
   weakest words under the dial, and every chip's sounds box, can be played
   on their own (and Slow), from Xerra. `notes/drill.md`.
+- v79: from Xerra's code reviews (its v181–v182) — a second tap on Record no
+  longer leaves the mic open; a backup is checked whole, Settings shows what
+  a restore replaces, and one that fails part way is rolled back; a refused
+  save is toasted; the service worker clears only `debolingo-*` caches. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
