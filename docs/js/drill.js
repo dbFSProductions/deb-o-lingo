@@ -889,6 +889,11 @@ function playModel(rate) {
   }
 }
 
+/* Which take is the latest: counted at each Record (Codex, on the forks'
+   port). A take that finishes after a newer one has started is filed and
+   scored under its own card, but never put on screen over the newer one. */
+let takeSeq = 0;
+
 async function toggleRecording() {
   const button = document.getElementById("record");
   const label = document.getElementById("record-label");
@@ -907,6 +912,7 @@ async function toggleRecording() {
       asked: state.recall,
       peeked: state.peeked,
       modelPitch: state.modelAnalysis?.pitch ?? null,
+      seq: takeSeq,
     };
     const result = await state.recorder.stop();
     if (!result) {
@@ -919,6 +925,7 @@ async function toggleRecording() {
 
   stopEverything();
   state.recorder = new Recorder();
+  takeSeq += 1;
   try {
     await state.recorder.start();
   } catch (error) {
@@ -948,6 +955,8 @@ async function handleRecording({ blob, duration }, take) {
      lesson is filed and scored against its own card, but touches nothing on
      screen. */
   const here = () => state.stage === "drill" && currentPhrase() === phrase;
+  // ...and no newer take has been started since this one.
+  const latest = () => here() && take.seq === takeSeq;
 
   // The question is over the moment she has answered it — the phrase, the tip
   // and Listen all come back now so she can check herself against the model.
@@ -979,7 +988,7 @@ async function handleRecording({ blob, duration }, take) {
   } catch {
     analysis = null;
   }
-  const shown = here();
+  const shown = latest();
   if (shown) {
     state.attempt = attempt;
     state.attemptBlob = blob;
@@ -995,7 +1004,7 @@ async function handleRecording({ blob, duration }, take) {
   }
 
   const result = await scoring.score(blob, phrase, settings);
-  if (!here() || state.attempt?.id !== attempt.id) {
+  if (!latest() || state.attempt?.id !== attempt.id) {
     // Moved on: the take is still scored and kept, under its own card. The
     // spinner it raised goes, unless a newer take is being scored.
     if (shown && !state.attempt) state.scoringNow = false;
