@@ -238,6 +238,7 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
 - `build-say.js`: Build's card sentences (the pool, read by the app's own
   code) and Now say it, against the fake microphone and Azure.
+- `mic-listen.js`: Listen refuses while the mic is open, in Build and the drill.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -297,7 +298,7 @@ state below changed, update this one.
 
 ## State
 
-- **v83 / `debolingo-v83`** — `js/version.js` first, `sw.js` second.
+- **v84 / `debolingo-v84`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -359,4 +360,7 @@ state below changed, update this one.
   included), and a solved sentence has *Now say it*: Listen, the mic, Yours,
   scored, chips that say their word, nothing filed. From Xerra's v167–v176.
   `notes/prizes-and-match.md`.
+- v84: Codex on #76 — nothing plays the model into an open mic: Build's
+  Listen and the drill's Listen and Slow are greyed and refuse while
+  recording. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
