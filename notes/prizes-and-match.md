@@ -254,3 +254,48 @@ score card's Model / You buttons and the phrase sheet's recordings called
 started left an unhandled rejection — silent on the phone, a console error
 in the check. They now catch and ignore it, as Listen in the drill already
 did; a later tap stopping a clip is not an error.
+
+### Build: sentences from the cards, and Now say it (v83)
+
+Asked for as *"add sentences from the deck (including Pilates ones) to the
+build game. And port over the listen/record function that we put in the
+build feature in the Xerra app."* Xerra ported Build from here at its v166
+and then grew both things (its v167–v176); this brings them back.
+`tools/checks/build-say.js`.
+
+- **Half a round is her cards.** Three of the six come from any drillable
+  card with an English and three to seven words (`deckPool`). The rest are
+  three frames, so the el / la drill stays in every round. The card's words
+  are the tiles, its English (without bracketed notes) the prompt, and three
+  words from other cards the decoys, with the hint *"… is from another
+  sentence"*. Left out: the Palabras unit and her Words cards (a noun with
+  its article is not a sentence to build), and anything with digits,
+  quotes, brackets or a slash. The first word loses its capital unless the
+  pool shows it capitalised mid-sentence (Deb, Lucía). Decoys are compared
+  accents and case off, as the Check compares, so *esta* can never sit
+  beside *está*. The solved line says *From El pilates* (the unit, or her
+  card's deck). At v83 the pool is 220 cards, 33 of them Pilates. They are
+  dealt at random, with no weighting towards Pilates.
+- **Now say it**, under a solved sentence of either kind: Listen (green),
+  the mic, and Yours (blue, faded until there is a take). Xerra's `sayRow`
+  layout and `.say-box` styles, written into `build.js` because nothing else
+  here uses them yet. With the Azure key a take is scored by
+  `attemptScore`: the words by their sounds, averaged. There is no model
+  clip analysed here, so no melody, and nothing comes off. A chip per word
+  says its word when tapped, and a second tap says it slowly (Xerra's
+  v168). The weakest word follows the drill's rule in `renderScore`: none
+  named at 90 or over, and a tie of more than three names none. Without a
+  key she can still record and play Yours.
+- **Nothing is filed.** Only the drill's goes count towards level two and
+  Review (the "only spoken attempts count" rule means attempts in the
+  drill). Next, Finish and Home stop a take. One that finishes after she
+  has moved on is dropped, and Next is disabled while recording or scoring.
+- What was different in the port: Xerra's scoring headline is the weakest
+  word, and here it is the phrase score. Xerra's say functions take a
+  voice and a deck, and here there is the one es-ES voice. Xerra's v169
+  moved the drill's own record button into the same panel; that was not
+  asked for, and the drill is unchanged.
+- The old `build.js` check walked a round as if every item were a frame.
+  It now puts a frame first. Its occasional *said aloud* failure was a race
+  (it waited for any utterance, and a late tile could be first); it now
+  waits for the sentence itself.
