@@ -1925,6 +1925,176 @@ export const COURSE = [
           },
         ],
       },
+      // Reformer, the chair and the springboard (v82). Deb's class is mostly
+      // reformer — "the floor stuff is good, but she does reformer" — with
+      // the chair and the springboard now and then. In Spain the machine is
+      // "el reformer" (said the English way, with a tapped r), the carriage
+      // "el carro", the springs "los muelles", the footbar "la barra", the
+      // straps "las correas". Many studios keep "springboard" in English.
+      {
+        id: "pilates-4",
+        title: "On the reformer",
+        phrases: [
+          {
+            id: "pilates-4-1",
+            text: "Ponemos dos muelles rojos.",
+            translation: "We put on two red springs.",
+            focusNote:
+              "po-NE-mos dos MWE-yes RRO-khos. 'Muelles' — ll is a y, one glide on MWE. The r at the start of rojos is the rolled one, and the j is the throat-scrape h. The colours are the weights: listen for the colour before you reach for the spring.",
+          },
+          {
+            id: "pilates-4-2",
+            text: "Los pies en la barra.",
+            translation: "Feet on the bar.",
+            focusNote:
+              "los PYES en la BA-rra. Roll the rr in barra — 'bara' with one tap is a different word. The footbar is just 'la barra'.",
+          },
+          {
+            id: "pilates-4-3",
+            text: "Apoya los hombros en las hombreras.",
+            translation: "Rest your shoulders against the shoulder rests.",
+            focusNote:
+              "a-PO-ya los OM-bros en las om-BRE-ras. Silent h, twice. Hombros are shoulders; hombreras are the pads that stop them. Soft b in both.",
+          },
+          {
+            id: "pilates-4-4",
+            text: "Coge las correas con las manos.",
+            translation: "Take the straps in your hands.",
+            focusNote:
+              "KO-khe las ko-RRE-as kon las MA-nos. Coge is KO-khe — the g before e is the throat h. Rolled rr in correas. In some studios you'll hear 'las asas', the handles.",
+          },
+          {
+            id: "pilates-4-5",
+            text: "La cabeza en el reposacabezas.",
+            translation: "Head on the headrest.",
+            focusNote:
+              "la ka-BE-tha en el rre-po-sa-ka-BE-thas. Reposacabezas is 'rest-heads', one long word — say it in three beats: rre-po-sa / ka / BE-thas. Both z's are the Spain th.",
+          },
+        ],
+      },
+      {
+        id: "pilates-5",
+        title: "Push and come back",
+        phrases: [
+          {
+            id: "pilates-5-1",
+            text: "Empuja el carro con los talones.",
+            translation: "Push the carriage with your heels.",
+            focusNote:
+              "em-POO-kha el KA-rro kon los ta-LO-nes. Empuja — the j is the throat h. Carro has the rolled rr: with one tap, 'caro', it means expensive.",
+          },
+          {
+            id: "pilates-5-2",
+            text: "Vuelve despacio, sin hacer ruido.",
+            translation: "Come back slowly, without a sound.",
+            focusNote:
+              "BWEL-be des-PA-thyo, seen a-THER RRWEE-tho. Soft b at the start, silent h in hacer, and ruido starts on the rolled r and ends soft: RRWEE-tho. The coming back is the exercise.",
+          },
+          {
+            id: "pilates-5-3",
+            text: "Que no choque el carro.",
+            translation: "Don't let the carriage bang.",
+            focusNote:
+              "ke no CHO-ke el KA-rro. A set phrase, so take it whole: the clunk of the carriage hitting the stopper is what she's warning you off. Ch as in 'church'.",
+          },
+          {
+            id: "pilates-5-4",
+            text: "Pasa los pies a las correas.",
+            translation: "Put your feet into the straps.",
+            focusNote:
+              "PA-sa los PYES a las ko-RRE-as. 'Pasa' — move them across. Your cue for footwork in the straps, legs up.",
+          },
+          {
+            id: "pilates-5-5",
+            text: "Diez repeticiones más.",
+            translation: "Ten more reps.",
+            focusNote:
+              "dyeth rre-pe-tee-THYO-nes mas. The z and the c are both the Spain th. Often just 'diez más' — or 'las dos últimas', the last two, which is the nicer one to hear.",
+          },
+        ],
+      },
+      {
+        id: "pilates-6",
+        title: "Asking on the reformer",
+        phrases: [
+          {
+            id: "pilates-6-1",
+            text: "¿Cuántos muelles pongo?",
+            translation: "How many springs do I put on?",
+            focusNote:
+              "KWAN-tos MWE-yes PON-go. Ask it before the exercise starts; the answer will be a number and a colour.",
+          },
+          {
+            id: "pilates-6-2",
+            text: "¿Cuál pesa más, el rojo o el azul?",
+            translation: "Which is heavier, the red or the blue?",
+            focusNote:
+              "kwal PE-sa mas, el RRO-kho o el a-THOOL. Azul ends on the Spain th and an l. Pesa más — weighs more — is how the class talks about springs.",
+          },
+          {
+            id: "pilates-6-3",
+            text: "Me pesa demasiado.",
+            translation: "It's too heavy for me.",
+            focusNote:
+              "me PE-sa de-ma-SYA-tho. Demasiado ends soft — -SYA-tho. Say it and she'll take a spring off.",
+          },
+          {
+            id: "pilates-6-4",
+            text: "Se me ha escapado el carro.",
+            translation: "The carriage got away from me.",
+            focusNote:
+              "se me a es-ka-PA-tho el KA-rro. Silent h in ha. The 'se me' is Spanish's way of saying it wasn't quite your fault — like 'se me rompió'.",
+          },
+          {
+            id: "pilates-6-5",
+            text: "¿Me ayudas con la correa?",
+            translation: "Can you help me with the strap?",
+            focusNote:
+              "me a-YOO-thas kon la ko-RRE-a. Ayudas ends soft: a-YOO-thas. To the person on the next reformer as much as to the teacher.",
+          },
+        ],
+      },
+      {
+        id: "pilates-7",
+        title: "The chair and the springboard",
+        phrases: [
+          {
+            id: "pilates-7-1",
+            text: "Hoy usamos la silla.",
+            translation: "Today we're using the chair.",
+            focusNote:
+              "oy oo-SA-mos la SEE-ya. Silent h in hoy; ll is a y. 'La silla' is the Pilates chair as well as the one you sit on — the class will know which.",
+          },
+          {
+            id: "pilates-7-2",
+            text: "Pisa el pedal con la punta del pie.",
+            translation: "Press the pedal with the ball of your foot.",
+            focusNote:
+              "PEE-sa el pe-DAL kon la POON-ta del PYE. Pisa is 'step on'. La punta del pie is the front of the foot — if she says 'con el talón', it's the heel.",
+          },
+          {
+            id: "pilates-7-3",
+            text: "Siéntate con la espalda recta.",
+            translation: "Sit with your back straight.",
+            focusNote:
+              "SYEN-ta-te kon la es-PAL-da RREK-ta. Stress on SYEN — the accent mark says so. Recta starts on the rolled r.",
+          },
+          {
+            id: "pilates-7-4",
+            text: "Ponte de cara al springboard.",
+            translation: "Face the springboard.",
+            focusNote:
+              "PON-te de KA-ra al es-PREENG-bor. Spaniards can't start a word on s + consonant, so 'springboard' grows an e: es-PREENG-bor. Some studios say 'la tabla'. De cara a is 'facing'.",
+          },
+          {
+            id: "pilates-7-5",
+            text: "Agarra la barra y tira hacia abajo.",
+            translation: "Hold the bar and pull down.",
+            focusNote:
+              "a-GA-rra la BA-rra ee TEE-ra A-thya a-BA-kho. Two rolled rr's, then the one tap in tira. Hacia is A-thya, silent h; abajo has the throat h. On the springboard the bar comes down to you.",
+          },
+        ],
+      },
     ],
   },
   {
@@ -4476,6 +4646,224 @@ export const STORIES = [
       { q: "Which class is it?", options: ["La primera", "La última antes de Navidad", "La clase de los lunes"], answer: 1 },
       { q: "What is the present?", options: ["Una planta pequeña", "Una pelota", "Una bufanda"], answer: 0 },
       { q: "What does Deb say at the end?", options: ["Inspira por la nariz", "Cambiamos de lado", "Mete el ombligo"], answer: 2 },
+    ],
+  },
+  /* Ten more, asked for as "she loves the stories but would like more of
+     the longer stories and the longest still stories — the hard ones are
+     too hard for her, but she'll get there one day". So five `longer` (six
+     lines, four questions) and five `long` (seven lines, five questions),
+     and no `hard`. Most are set on the reformer, with the chair and the
+     springboard, because that is her class and the El pilates unit grew
+     those words at the same time (v82). Lucía teaches, Ana is on the next
+     reformer, as in the Short ones. */
+  {
+    id: "historia-43",
+    tier: "longer",
+    title: "El primer día en el reformer",
+    teaser: "A carriage, some springs, and a very loud bang",
+    lines: [
+      { es: "El lunes Lucía dijo que la clase iba a ser en el reformer, y Deb se puso un poco nerviosa.", en: "On Monday Lucía said the class was going to be on the reformer, and Deb got a little nervous." },
+      { es: "—Esto es el carro, esto son los muelles y esto es la barra —le explicó Lucía, tocando cada cosa.", en: "'This is the carriage, these are the springs and this is the bar,' Lucía explained, touching each thing." },
+      { es: "Deb se tumbó boca arriba, apoyó los hombros en las hombreras y puso los pies en la barra.", en: "Deb lay down on her back, rested her shoulders against the shoulder rests and put her feet on the bar." },
+      { es: "Empujó con los talones y el carro se fue hacia atrás, muy suave.", en: "She pushed with her heels and the carriage slid back, very smoothly." },
+      { es: "Pero al volver no controló nada, y el carro chocó con un ruido enorme. Toda la clase la miró.", en: "But coming back she didn't control it at all, and the carriage banged with an enormous noise. The whole class looked at her." },
+      { es: "—Tranquila —se rio Lucía—. Todos lo hemos hecho una vez. Vuelve despacio, sin hacer ruido.", en: "'Don't worry,' Lucía laughed. 'We've all done it once. Come back slowly, without a sound.'" },
+    ],
+    questions: [
+      { q: "How did Deb feel at the start?", options: ["Un poco nerviosa", "Muy cansada", "Muy contenta"], answer: 0 },
+      { q: "What did Deb push with?", options: ["Con las manos", "Con los talones", "Con la cabeza"], answer: 1 },
+      { q: "What happened when she came back?", options: ["Se cayó", "Se rompió un muelle", "El carro chocó"], answer: 2 },
+      { q: "What did Lucía tell her?", options: ["Vuelve despacio, sin hacer ruido", "Empuja más rápido", "Ponte de cara a la pared"], answer: 0 },
+    ],
+  },
+  {
+    id: "historia-44",
+    tier: "longer",
+    title: "¿Rojo o azul?",
+    teaser: "Too many springs, and Ana on the next reformer",
+    lines: [
+      { es: "El miércoles Deb llegó tarde a clase y no oyó cuántos muelles había que poner.", en: "On Wednesday Deb arrived late to class and didn't hear how many springs to put on." },
+      { es: "Miró el reformer de Ana, que estaba al lado, y puso tres muelles rojos, igual que ella.", en: "She looked at Ana's reformer, next to hers, and put on three red springs, the same as her." },
+      { es: "A la tercera repetición ya no podía más. —Me pesa demasiado —le dijo a Ana en voz baja.", en: "By the third rep she couldn't go on. 'It's too heavy for me,' she said to Ana quietly." },
+      { es: "—Claro, mujer, yo llevo dos años —contestó Ana—. Quita uno rojo y pon uno azul, que pesa menos.", en: "'Of course, I've been doing this two years,' Ana replied. 'Take off a red one and put on a blue one, it's lighter.'" },
+      { es: "Con dos rojos y un azul, Deb terminó las diez repeticiones sin parar.", en: "With two reds and a blue, Deb finished the ten reps without stopping." },
+      { es: "Al salir, apuntó en el móvil: «Rojo pesa más. Azul pesa menos. No copiar a Ana».", en: "On the way out, she noted on her phone: 'Red is heavier. Blue is lighter. Don't copy Ana.'" },
+    ],
+    questions: [
+      { q: "Why didn't Deb know how many springs to use?", options: ["No entendía a Lucía", "Llegó tarde", "No había muelles"], answer: 1 },
+      { q: "How many red springs did she put on first?", options: ["Tres", "Dos", "Uno"], answer: 0 },
+      { q: "Which spring is lighter?", options: ["El rojo", "El azul", "Los dos igual"], answer: 1 },
+      { q: "What did Deb write on her phone?", options: ["Llegar pronto", "Comprar calcetines", "No copiar a Ana"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-45",
+    tier: "longer",
+    title: "La silla",
+    teaser: "Not the kind you sit on — well, a bit",
+    lines: [
+      { es: "Un viernes, cuando Deb entró en el estudio, los reformers estaban contra la pared y había unas sillas en el centro.", en: "One Friday, when Deb came into the studio, the reformers were against the wall and there were some chairs in the middle." },
+      { es: "—Hoy usamos la silla —dijo Lucía—. Es pequeña, pero es la más dura.", en: "'Today we're using the chair,' said Lucía. 'It's small, but it's the hardest.'" },
+      { es: "Deb se sentó con la espalda recta y pisó el pedal con la punta del pie; el pedal bajó y subió solo.", en: "Deb sat with her back straight and pressed the pedal with the ball of her foot; the pedal went down and came back up on its own." },
+      { es: "Luego Lucía les pidió que se pusieran de pie encima de la silla, con una mano en la pared.", en: "Then Lucía asked them to stand on top of the chair, with one hand on the wall." },
+      { es: "A Deb le temblaban las piernas, pero no se cayó, y cuando bajó, Ana le aplaudió un poquito.", en: "Deb's legs were shaking, but she didn't fall, and when she got down, Ana clapped for her a little." },
+      { es: "Al día siguiente tenía agujetas en sitios que no sabía que existían.", en: "The next day she was stiff in places she didn't know existed." },
+    ],
+    questions: [
+      { q: "Where were the reformers?", options: ["En el centro", "Contra la pared", "En otra sala"], answer: 1 },
+      { q: "What did Lucía say about the chair?", options: ["Es pequeña, pero es la más dura", "Es muy fácil", "Es nueva"], answer: 0 },
+      { q: "What did Deb press the pedal with?", options: ["Con el talón", "Con la mano", "Con la punta del pie"], answer: 2 },
+      { q: "How was Deb the next day?", options: ["Muy bien", "Tenía agujetas", "Tenía fiebre"], answer: 1 },
+    ],
+  },
+  {
+    id: "historia-46",
+    tier: "longer",
+    title: "Los calcetines",
+    teaser: "No slipping on the reformer, and a shop assistant with opinions",
+    lines: [
+      { es: "En el estudio hay una regla: en el reformer, siempre con calcetines antideslizantes.", en: "At the studio there's a rule: on the reformer, always in grip socks." },
+      { es: "Deb solo tenía un par, gris, y después de dos meses tenía un agujero en el dedo gordo.", en: "Deb only had one pair, grey, and after two months there was a hole at the big toe." },
+      { es: "El sábado fue a una tienda de deporte y preguntó: —¿Tienen calcetines para pilates?", en: "On Saturday she went to a sports shop and asked: 'Do you have socks for Pilates?'" },
+      { es: "La dependienta le enseñó unos rosas, unos negros y unos con dibujos de gatos. —¿Qué talla usa?", en: "The shop assistant showed her some pink ones, some black ones and some with cats on. 'What size do you take?'" },
+      { es: "—Un treinta y ocho —dijo Deb, que lo había mirado en internet antes de salir de casa.", en: "'A thirty-eight,' said Deb, who had looked it up online before leaving home." },
+      { es: "Compró dos pares: unos negros, para ser seria, y los de gatos, porque eran los más bonitos.", en: "She bought two pairs: black ones, to be serious, and the cat ones, because they were the prettiest." },
+    ],
+    questions: [
+      { q: "What is the studio's rule?", options: ["Llegar pronto", "Calcetines antideslizantes", "No hablar"], answer: 1 },
+      { q: "What was wrong with Deb's socks?", options: ["Tenían un agujero", "Eran rosas", "Eran pequeños"], answer: 0 },
+      { q: "What size does Deb take?", options: ["Un treinta y seis", "Un cuarenta", "Un treinta y ocho"], answer: 2 },
+      { q: "Why did she buy the cat ones?", options: ["Eran baratos", "Eran los más bonitos", "Eran para Ana"], answer: 1 },
+    ],
+  },
+  {
+    id: "historia-47",
+    tier: "longer",
+    title: "El mercado de Navidad",
+    teaser: "Little figures, a lot of moss, and one very strange shepherd",
+    lines: [
+      { es: "En diciembre, delante de la catedral, ponen un mercado de Navidad con muchos puestos pequeños.", en: "In December, in front of the cathedral, they put up a Christmas market with lots of little stalls." },
+      { es: "Deb fue con Carmen un domingo por la mañana, cuando todavía no había mucha gente.", en: "Deb went with Carmen on a Sunday morning, when there weren't many people yet." },
+      { es: "Vendían árboles, musgo, luces y figuras para el belén: pastores, ovejas, los tres Reyes Magos…", en: "They were selling trees, moss, lights and figures for the nativity scene: shepherds, sheep, the three Kings…" },
+      { es: "Deb cogió una figura pequeña y se puso roja. —Carmen, este pastor… está haciendo sus necesidades.", en: "Deb picked up a little figure and went red. 'Carmen, this shepherd… is doing his business.'" },
+      { es: "—Es el caganer —se rio Carmen—. En Cataluña todos los belenes tienen uno. Trae suerte.", en: "'It's the caganer,' Carmen laughed. 'In Catalonia every nativity scene has one. It brings luck.'" },
+      { es: "Deb compró una oveja, un poco de musgo y, claro, el caganer, para la suerte del año que viene.", en: "Deb bought a sheep, a bit of moss and, of course, the caganer, for next year's luck." },
+    ],
+    questions: [
+      { q: "Where is the Christmas market?", options: ["Delante de la catedral", "En el puerto", "En el parque"], answer: 0 },
+      { q: "Who went with Deb?", options: ["Ana", "Manolo", "Carmen"], answer: 2 },
+      { q: "Why did Deb go red?", options: ["Hacía frío", "Por la figura del pastor", "Perdió el bolso"], answer: 1 },
+      { q: "What does the caganer bring?", options: ["Regalos", "Suerte", "Dinero"], answer: 1 },
+    ],
+  },
+  {
+    id: "historia-48",
+    tier: "long",
+    title: "El springboard",
+    teaser: "A board on the wall, two straps, and a knot",
+    lines: [
+      { es: "En el fondo del estudio hay una tabla grande en la pared, con muelles, correas y una barra. Se llama springboard.", en: "At the back of the studio there's a big board on the wall, with springs, straps and a bar. It's called the springboard." },
+      { es: "Deb siempre la miraba con miedo, hasta que un martes Lucía dijo: —Hoy, springboard. Ponte de cara a la tabla.", en: "Deb always looked at it with fear, until one Tuesday Lucía said: 'Today, springboard. Face the board.'" },
+      { es: "Primero agarró la barra y tiró hacia abajo, despacio, con los brazos largos. Eso fue fácil.", en: "First she held the bar and pulled down, slowly, with long arms. That was easy." },
+      { es: "Luego Lucía le dio dos correas, una para cada mano, y le dijo que diera una vuelta completa sobre sí misma.", en: "Then Lucía gave her two straps, one for each hand, and told her to turn all the way round." },
+      { es: "Deb dio la vuelta, pero hacia el lado equivocado, y las correas se le enredaron en los brazos como un paquete.", en: "Deb turned round, but the wrong way, and the straps got tangled round her arms like a parcel." },
+      { es: "—¡Lucía, ayuda! ¿Me ayudas con la correa? —Lucía la desenredó sin dejar de reír.", en: "'Lucía, help! Can you help me with the strap?' Lucía untangled her, laughing the whole time." },
+      { es: "—Ahora, al otro lado —dijo—. La segunda vez, Deb lo hizo perfecto, y ya no le tiene miedo a la tabla.", en: "'Now, the other way,' she said. The second time, Deb did it perfectly, and she's not afraid of the board any more." },
+    ],
+    questions: [
+      { q: "Where is the springboard?", options: ["En el suelo", "En la pared, al fondo del estudio", "En otra sala"], answer: 1 },
+      { q: "How did Deb feel about it at first?", options: ["Le daba miedo", "Le encantaba", "No lo había visto"], answer: 0 },
+      { q: "What was easy?", options: ["Dar la vuelta", "Las correas", "Tirar de la barra hacia abajo"], answer: 2 },
+      { q: "What happened with the straps?", options: ["Se rompieron", "Se le enredaron en los brazos", "Se cayeron al suelo"], answer: 1 },
+      { q: "How did it go the second time?", options: ["Perfecto", "Igual de mal", "No lo intentó"], answer: 0 },
+    ],
+  },
+  {
+    id: "historia-49",
+    tier: "long",
+    title: "La clase de las ocho",
+    teaser: "An alarm that didn't ring, a taxi, and the last reformer",
+    lines: [
+      { es: "Deb tiene reformer los jueves a las ocho de la mañana, y le gusta llegar diez minutos antes.", en: "Deb has reformer on Thursdays at eight in the morning, and she likes to arrive ten minutes early." },
+      { es: "Pero este jueves el despertador no sonó, y cuando abrió los ojos eran las ocho menos veinte.", en: "But this Thursday the alarm didn't go off, and when she opened her eyes it was twenty to eight." },
+      { es: "Se vistió en dos minutos, cogió los calcetines y la botella de agua y bajó corriendo la escalera.", en: "She got dressed in two minutes, grabbed her socks and her water bottle and ran down the stairs." },
+      { es: "En el portal Manolo le dijo: —¿Adónde va tan deprisa? —¡A pilates! ¡Llego tarde! —contestó ella.", en: "In the lobby Manolo said to her: 'Where are you off to in such a hurry?' 'To Pilates! I'm late!' she answered." },
+      { es: "Cogió un taxi en la esquina y llegó al estudio a las ocho y dos minutos, con el corazón a cien.", en: "She took a taxi at the corner and got to the studio at two minutes past eight, with her heart racing." },
+      { es: "Solo quedaba un reformer libre, el de al lado de la ventana. —Te lo he guardado yo —le dijo Ana.", en: "There was only one reformer left, the one by the window. 'I saved it for you,' Ana told her." },
+      { es: "Deb se tumbó boca arriba, inspiró por la nariz y pensó: «Esta noche, dos despertadores».", en: "Deb lay down on her back, breathed in through her nose and thought: 'Tonight, two alarms.'" },
+    ],
+    questions: [
+      { q: "What time is the Thursday class?", options: ["A las ocho", "A las nueve", "A las ocho menos veinte"], answer: 0 },
+      { q: "Why was Deb late?", options: ["Perdió el autobús", "El despertador no sonó", "Estaba enferma"], answer: 1 },
+      { q: "Who did she see in the lobby?", options: ["Carmen", "Lucía", "Manolo"], answer: 2 },
+      { q: "How did she get to the studio?", options: ["Andando", "En taxi", "En metro"], answer: 1 },
+      { q: "Who saved the reformer for her?", options: ["Ana", "Lucía", "Nadie"], answer: 0 },
+    ],
+  },
+  {
+    id: "historia-50",
+    tier: "long",
+    title: "El amigo invisible",
+    teaser: "The studio's Christmas dinner, and a present with cats on",
+    lines: [
+      { es: "Antes de Navidad, el estudio organizó una cena para todos los alumnos en un restaurante del barrio.", en: "Before Christmas, the studio organised a dinner for all the students at a restaurant in the neighbourhood." },
+      { es: "También hicieron un amigo invisible: cada persona sacó un nombre de una bolsa y tenía que comprarle un regalo de diez euros.", en: "They also did a Secret Santa: each person took a name out of a bag and had to buy them a ten-euro present." },
+      { es: "A Deb le tocó Lucía, y estuvo una semana pensando qué regalarle a una profesora de pilates.", en: "Deb got Lucía, and spent a week thinking about what to give a Pilates teacher." },
+      { es: "Al final le compró una vela que olía a naranja y una tarjeta en la que escribió, en español: «Gracias por hablar despacio».", en: "In the end she bought her a candle that smelled of orange and a card on which she wrote, in Spanish: 'Thank you for speaking slowly.'" },
+      { es: "Durante la cena, Lucía leyó la tarjeta en voz alta y todos aplaudieron; Deb se puso roja como un tomate.", en: "During the dinner, Lucía read the card out loud and everyone clapped; Deb went as red as a tomato." },
+      { es: "Luego Deb abrió su regalo: eran unos calcetines antideslizantes con dibujos de gatos, igual que los que ya tenía.", en: "Then Deb opened her present: it was a pair of grip socks with cats on, just like the ones she already had." },
+      { es: "—¡Ana! —dijo Deb, riéndose—. ¿Cómo lo has sabido? —Porque te los veo todos los lunes —contestó Ana.", en: "'Ana!' said Deb, laughing. 'How did you know?' 'Because I see them on you every Monday,' Ana replied." },
+    ],
+    questions: [
+      { q: "Where was the dinner?", options: ["En el estudio", "En casa de Lucía", "En un restaurante del barrio"], answer: 2 },
+      { q: "How much should each present cost?", options: ["Diez euros", "Veinte euros", "Cinco euros"], answer: 0 },
+      { q: "Whose name did Deb get?", options: ["El de Ana", "El de Lucía", "El de Carmen"], answer: 1 },
+      { q: "What did Deb write on the card?", options: ["Feliz Navidad", "Gracias por hablar despacio", "Te quiero mucho"], answer: 1 },
+      { q: "Who gave Deb her present?", options: ["Lucía", "Manolo", "Ana"], answer: 2 },
+    ],
+  },
+  {
+    id: "historia-51",
+    tier: "long",
+    title: "La vecina nueva",
+    teaser: "Boxes in the lift, a dog called Tapa, and an invitation",
+    lines: [
+      { es: "El sábado por la mañana el ascensor estaba lleno de cajas, y en el portal había una señora con un perro pequeño.", en: "On Saturday morning the lift was full of boxes, and in the lobby there was a woman with a small dog." },
+      { es: "—Es la vecina nueva del cuarto —le explicó Manolo a Deb—. Se llama Pilar y viene de Sevilla.", en: "'It's the new neighbour on the fourth floor,' Manolo explained to Deb. 'Her name is Pilar and she's from Seville.'" },
+      { es: "Deb se presentó y le preguntó cómo se llamaba el perro. —Tapa —contestó Pilar—, porque es pequeño y le gusta comer.", en: "Deb introduced herself and asked what the dog was called. 'Tapa,' Pilar answered, 'because he's small and he likes eating.'" },
+      { es: "Pilar hablaba muy rápido y se comía las eses: decía «¿cómo etá?» en vez de «¿cómo estás?».", en: "Pilar spoke very fast and swallowed her s's: she said '¿cómo etá?' instead of '¿cómo estás?'." },
+      { es: "Deb no entendía todo, pero la ayudó a subir tres cajas hasta el cuarto, por la escalera.", en: "Deb didn't understand everything, but she helped her carry three boxes up to the fourth floor, by the stairs." },
+      { es: "Al terminar, Pilar le dio las gracias y le preguntó si hacía algún deporte. —Reformer, todos los días —dijo Deb.", en: "When they finished, Pilar thanked her and asked if she did any sport. 'Reformer, every day,' said Deb." },
+      { es: "—¡Ay, qué bien! Yo quiero empezar. ¿Me llevas un día? —Claro —dijo Deb—. Pero los calcetines te los compras tú.", en: "'Oh, how nice! I want to start. Will you take me one day?' 'Of course,' said Deb. 'But you buy your own socks.'" },
+    ],
+    questions: [
+      { q: "What was in the lift?", options: ["Un perro", "Muchas cajas", "Manolo"], answer: 1 },
+      { q: "Where is Pilar from?", options: ["De Sevilla", "De Madrid", "De Barcelona"], answer: 0 },
+      { q: "Why is the dog called Tapa?", options: ["Es negro", "Es de Sevilla", "Es pequeño y le gusta comer"], answer: 2 },
+      { q: "How did Deb help her?", options: ["Le paseó el perro", "Le subió tres cajas", "Le hizo la cena"], answer: 1 },
+      { q: "What does Pilar want to do?", options: ["Ir a reformer con Deb", "Comprar un perro", "Volver a Sevilla"], answer: 0 },
+    ],
+  },
+  {
+    id: "historia-52",
+    tier: "long",
+    title: "Tres meses",
+    teaser: "One more spring, a stretch that reaches, and a word from Lucía",
+    lines: [
+      { es: "Hace tres meses Deb no sabía qué era un muelle, ni un carro, ni una correa.", en: "Three months ago Deb didn't know what a spring was, or a carriage, or a strap." },
+      { es: "Esta mañana, sin preguntar, puso dos muelles rojos y uno azul, se tumbó y apoyó los hombros en las hombreras.", en: "This morning, without asking, she put on two red springs and a blue one, lay down and rested her shoulders against the shoulder rests." },
+      { es: "Lucía pasó a su lado, miró los muelles y dijo: —Hoy pon otro rojo. Ya puedes.", en: "Lucía walked past her, looked at the springs and said: 'Put another red on today. You can now.'" },
+      { es: "Deb empujó el carro con los talones y volvió despacio, sin que el carro chocara ni una vez.", en: "Deb pushed the carriage with her heels and came back slowly, without the carriage banging once." },
+      { es: "Al final de la clase, en el estiramiento, por primera vez llegó con las manos a los pies.", en: "At the end of the class, in the stretch, for the first time she reached her feet with her hands." },
+      { es: "—¡Llego! —dijo, tan alto que Ana, en el reformer de al lado, empezó a aplaudir.", en: "'I can reach!' she said, so loudly that Ana, on the next reformer, started clapping." },
+      { es: "Lucía sonrió y dijo: —Tres meses, Deb. Y ya me entiendes todo, aunque hable rápido.", en: "Lucía smiled and said: 'Three months, Deb. And you understand everything I say now, even when I talk fast.'" },
+    ],
+    questions: [
+      { q: "What didn't Deb know three months ago?", options: ["Qué era un muelle", "Dónde estaba el estudio", "Quién era Lucía"], answer: 0 },
+      { q: "What did Lucía tell her to do?", options: ["Quitar un muelle", "Poner otro rojo", "Ir más rápido"], answer: 1 },
+      { q: "How did the carriage come back?", options: ["Chocó dos veces", "Muy rápido", "Despacio, sin chocar"], answer: 2 },
+      { q: "What happened in the stretch?", options: ["Le dolió la espalda", "Llegó con las manos a los pies", "Se cayó"], answer: 1 },
+      { q: "What did Lucía say at the end?", options: ["Ya me entiendes todo", "Habla más despacio", "Mañana, la silla"], answer: 0 },
     ],
   },
 ];

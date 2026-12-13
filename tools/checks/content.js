@@ -34,12 +34,23 @@ const { ok, done } = tally("content");
   const shortTier = STORIES.filter((s) => tierOf(s) === "easy");
   const longShort = shortTier.filter((s) => s.lines.length !== 4 || s.questions.length !== 3);
   ok(longShort.length === 0, `every Short story is four lines and three questions: ${longShort.map((s) => s.id)}`);
+  // v82: every tier keeps its banner's promise, not only Short — the new
+  // Longer and Longer still ones are the ones she asked for.
+  const SHAPE = { easy: [4, 3], harder: [5, 4], longer: [6, 4], long: [7, 5], hard: [8, 5] };
+  const offShape = STORIES.filter((s) => { const [l, q] = SHAPE[tierOf(s)]; return s.lines.length !== l || s.questions.length !== q; });
+  ok(offShape.length === 0, `every story is its tier's length: ${offShape.map((s) => s.id)}`);
+  const count = (t) => STORIES.filter((s) => tierOf(s) === t).length;
+  ok(count("longer") === 11 && count("long") === 10 && count("hard") === 3, `Longer 11, Longer still 10, Hard 3: ${count("longer")}, ${count("long")}, ${count("hard")}`);
   ok(STORY_TIERS.every((t) => STORIES.some((s) => tierOf(s) === t.id)), "every tier has a story");
 
   // Pilates (v74): the instructor's unit is on the course just before El
   // pasado, and its body words are four Palabras lessons.
   const pilates = COURSE.find((u) => u.id === "pilates");
-  ok(pilates?.lessons.length === 3 && pilates.lessons.every((l) => l.phrases.length === 5), "El pilates: three lessons of five");
+  ok(pilates?.lessons.length === 7 && pilates.lessons.every((l) => l.phrases.length === 5), "El pilates: seven lessons of five");
+  // v82: the reformer, the chair and the springboard, appended after the mat.
+  ok(pilates.lessons.map((l) => l.id).join() === "pilates-1,pilates-2,pilates-3,pilates-4,pilates-5,pilates-6,pilates-7", "El pilates lessons in order, the reformer ones appended");
+  const reformer = pilates.lessons.slice(3).flatMap((l) => l.phrases.map((p) => p.text)).join(" ");
+  ok(["muelles", "carro", "barra", "correas", "silla", "springboard"].every((w) => reformer.includes(w)), "the new lessons name the springs, carriage, bar, straps, chair and springboard");
   ok(COURSE.findIndex((u) => u.id === "pilates") === COURSE.findIndex((u) => u.id === "pasado") - 1, "El pilates sits just before El pasado");
   const newWords = palabras.lessons.filter((l) => ["palabras-21", "palabras-22", "palabras-23", "palabras-24"].includes(l.id));
   ok(newWords.length === 4 && newWords.every((l) => l.phrases.length === 5), "four new Palabras lessons of five");
@@ -66,8 +77,17 @@ const { ok, done } = tally("content");
   ok((await page.$$(".story-row")).length === STORIES.length, `${STORIES.length} story rows`);
   const banner = await page.$eval(".list-banner", (el) => el.textContent.replace(/\s+/g, " ").trim());
   ok(banner.startsWith("Short") && banner.endsWith(`0 of ${shortTier.length}`), `the Short banner reads 0 of ${shortTier.length}: ${banner}`);
+  const banners = await page.$$eval(".list-banner", (els) => els.map((el) => el.textContent.replace(/\s+/g, " ").trim()));
+  ok(banners.some((t) => t.startsWith("Longer still") && t.endsWith("of 10")), `the Longer still banner counts ten: ${banners}`);
   await page.click('[data-open-story="historia-35"]');
   await page.waitForSelector(".story-q");
   ok((await page.$$(".story-line")).length === 4 && (await page.$$(".story-q")).length === 3, "historia-35 opens on four lines and three questions");
+  // A new Longer still one opens at its length.
+  await page.click("[data-open-stories]");
+  await page.waitForSelector('[data-open-story="historia-52"]');
+  await page.click('[data-open-story="historia-52"]');
+  await page.waitForSelector(".story-q");
+  ok((await page.$$(".story-line")).length === 7 && (await page.$$(".story-q")).length === 5, "historia-52 opens on seven lines and five questions");
+  ok((await page.textContent("#view")).includes("Longer still"), "historia-52 says its tier");
   await done(browser, errors);
 })();

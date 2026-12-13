@@ -118,3 +118,21 @@ available.
   `tools/checks/content.js` now also asserts the unit's shape and place,
   every story answer in range, and every Short story four lines / three
   questions.
+
+- **The reformer, the chair and the springboard** (v82). Feedback after
+  v74: *"the floor stuff is good, but she does reformer Pilates;
+  occasionally uses a chair and a springboard"*. So four lessons are
+  appended to El pilates (`pilates-4` to `pilates-7`) rather than made into
+  a unit. It is the same class and the same instructor, and the mat lessons
+  stay because the reformer is cued with the same words (boca arriba,
+  inspira, despacio). Three lessons are the reformer: setting up (*muelles*,
+  *barra*, *hombreras*, *correas*, *reposacabezas*), what it is told to do
+  (*empuja el carro*, *vuelve despacio*, *que no choque el carro*), and what
+  Deb asks on it (*¿Cuántos muelles pongo?*, *Me pesa demasiado*, *Se me ha
+  escapado el carro*). The fourth is the chair (*la silla*, *el pedal*)
+  and the springboard. Studios in Spain mostly keep *springboard* in
+  English; the focusNote says it grows an *e* in a Spanish mouth
+  (es-PREENG-bor) and that some say *la tabla*. Spring colours differ by
+  maker, so nothing claims what red or blue weighs beyond "red is heavier"
+  in a story; she will hear her studio's own. No new Palabras words this
+  time: sentences were what was asked for.
