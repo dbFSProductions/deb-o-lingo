@@ -71,10 +71,20 @@ const recordingAzure = `(${fakeAzure})();
   const game = () => page.evaluate(async () => {
     const { state } = await import("./js/core.js");
     const g = state.build;
-    return { index: g.index, misses: g.misses, item: g.items[g.index], nouns: g.items.map((i) => i.nounId), finished: Boolean(g.finishedAt) };
+    return { index: g.index, misses: g.misses, item: g.items[g.index], nouns: g.items.filter((i) => i.frameId).map((i) => i.nounId), cards: g.items.filter((i) => i.phraseId).length, finished: Boolean(g.finishedAt) };
   });
+  // v83: half the round is her cards. The walk-through below needs an
+  // article to get wrong, so a frame's sentence is put first.
+  await page.evaluate(async () => {
+    const { state } = await import("./js/core.js");
+    const { render } = await import("./js/app.js");
+    state.build.items.sort((a, b) => Boolean(b.frameId) - Boolean(a.frameId));
+    render();
+  });
+  await page.waitForSelector(".build-prompt");
   let g = await game();
-  ok(new Set(g.nouns).size === 6, "no noun twice in a round");
+  ok(g.nouns.length === 3 && g.cards === 3, `three frames and three cards: ${g.nouns.length} + ${g.cards}`);
+  ok(new Set(g.nouns).size === g.nouns.length, "no noun twice in a round");
   ok(await page.$("#build-check[disabled]"), "Check waits for a tile");
 
   // Every hint, made by the app's own code on a sentence built for it.
@@ -181,8 +191,9 @@ const recordingAzure = `(${fakeAzure})();
     await page.evaluate(() => { window.__sdk.said = []; });
     await page.click("#build-check");
     await page.waitForSelector(".build-said");
-    await page.waitForFunction(() => (window.__sdk.said || []).length > 0);
-    ok((await page.evaluate(() => window.__sdk.said.join("|"))).includes(g.item.es), `said aloud: ${g.item.es}`);
+    // Waits for the sentence itself: the last tile's own synthesis can land
+    // after the reset above, and waiting for "anything said" raced it.
+    ok(await page.waitForFunction((es) => (window.__sdk.said || []).includes(es), g.item.es).then(() => true, () => false), `said aloud: ${g.item.es}`);
   }
   ok((await page.textContent("#build-total")) === "5", "the bar's total follows what is built");
   await page.click("#build-next");

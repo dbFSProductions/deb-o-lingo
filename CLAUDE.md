@@ -90,7 +90,7 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `about.js` | Sobre mí: the interview and the cards it writes. |
 | `prizes.js` | The study clock (`studyTick`, started at import), `checkAwards`, the celebration overlay, the Prizes page. |
 | `match.js` | Match, the pairs game. |
-| `build.js` | Build, the sentence game: frames from `FRAMES` (in `content.js`) filled with Palabras nouns. |
+| `build.js` | Build, the sentence game: frames from `FRAMES` (in `content.js`) filled with Palabras nouns, sentences from her cards, and *Now say it*. |
 | `france.js` | France: the French phrases for the trip and their page. Standalone, fr-FR voice. |
 | `story-page.js` | Stories: the list and a story with its questions. (The stories themselves are `STORIES` in `content.js`.) |
 | `settings.js` | Settings, the version panel, the storage line. |
@@ -236,6 +236,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `codex-review.js`: Codex's review of that port — a backup names its app and
   a sister app's is refused, a take finished after Next stays with its card.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `build-say.js`: Build's card sentences (the pool, read by the app's own
+  code) and Now say it, against the fake microphone and Azure.
 - `lib.js` has the helpers: `open()` (a fresh phone-sized page, service worker
   blocked, settings seeded under `debolingo.settings`), `stubWorker()` (answer
   the card assistant), `fakeAzure` (a stand-in Speech SDK), `toneWav()`,
@@ -295,7 +297,7 @@ state below changed, update this one.
 
 ## State
 
-- **v82 / `debolingo-v82`** — `js/version.js` first, `sw.js` second.
+- **v83 / `debolingo-v83`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
@@ -353,4 +355,8 @@ state below changed, update this one.
   springboard (`pilates-4` to `pilates-7`), and ten stories in Longer and
   Longer still (`historia-43` to `historia-52`). `notes/content.md`,
   `notes/stories.md`.
+- v83: Build deals three of each round's six from her cards (Pilates
+  included), and a solved sentence has *Now say it*: Listen, the mic, Yours,
+  scored, chips that say their word, nothing filed. From Xerra's v167–v176.
+  `notes/prizes-and-match.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
