@@ -880,12 +880,25 @@ function renderBanner() {
 function playModel(rate) {
   const phrase = currentPhrase();
   if (!phrase) return;
+  /* Not into an open mic (Codex, on Build's #76; the drill had the same
+     gap): the recorder runs with echo cancellation off, so the model on the
+     speaker would be recorded and scored as hers. */
+  if (state.recorder.isRecording || state.recorder.isStarting) return;
   if (state.modelBlob) {
     player.play(state.modelBlob, { rate }).catch(() => toast("Couldn't play that clip."));
   } else if (browserSpeech.available(phrase.language)) {
     browserSpeech.speak(phrase.text, phrase.language, { rate, onSilent: noVoice });
   } else {
     noVoice();
+  }
+}
+
+/* Listen and Slow are greyed while the mic is open; a take that is kept
+   re-renders the card, and a too-short one hands them back here. */
+function setModelButtons(enabled) {
+  for (const id of ["listen", "slow"]) {
+    const el = document.getElementById(id);
+    if (el) el.disabled = !enabled;
   }
 }
 
@@ -916,7 +929,10 @@ async function toggleRecording() {
     };
     const result = await state.recorder.stop();
     if (!result) {
-      if (currentPhrase() === take.phrase) label.textContent = "Too short — try again";
+      if (currentPhrase() === take.phrase) {
+        label.textContent = "Too short — try again";
+        setModelButtons(true);
+      }
       return;
     }
     await handleRecording(result, take);
@@ -940,6 +956,7 @@ async function toggleRecording() {
   }
 
   button.classList.add("recording");
+  setModelButtons(false);
   const ring = document.getElementById("ring");
   state.levelTimer = setInterval(() => {
     const level = state.recorder.level();

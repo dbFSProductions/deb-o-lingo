@@ -412,7 +412,13 @@ function paintBuild() {
   document.getElementById("build-show")?.addEventListener("click", showBuild);
   document.getElementById("build-next")?.addEventListener("click", nextBuild);
   const listen = document.getElementById("build-listen");
-  listen?.addEventListener("click", () => sayAloud(listen, item.es));
+  /* Not while recording (Codex, on #76): the recorder runs with echo
+     cancellation off, so the model played on the speaker would be in her
+     take and in its score. Yours and the chips refuse for the same reason. */
+  listen?.addEventListener("click", () => {
+    if (state.recorder.isRecording || state.recorder.isStarting) return;
+    sayAloud(listen, item.es);
+  });
   document.getElementById("build-record")?.addEventListener("click", toggleSay);
   card.querySelectorAll("[data-say-chip]").forEach((chip) => chip.addEventListener("click", () => sayChip(chip)));
   document.getElementById("build-yours")?.addEventListener("click", () => {
@@ -446,7 +452,7 @@ function sayBlock(game) {
     <div class="say-box">
       <span class="say-label">Now say it</span>
       <div class="say-row">
-        <button class="btn btn-primary say-listen" id="build-listen"><span class="say-btn-main">${PLAY_SVG}Listen</span></button>
+        <button class="btn btn-primary say-listen" id="build-listen" ${recording ? "disabled" : ""}><span class="say-btn-main">${PLAY_SVG}Listen</span></button>
         <button class="record say-record${recording ? " recording" : ""}" id="build-record"
                 aria-label="${recording ? "Stop recording" : "Record yourself saying it"}" aria-pressed="${recording}"
                 ${game.hearing ? "disabled" : ""}>

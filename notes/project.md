@@ -218,3 +218,22 @@ failed to start or was too short left the take on screen "scoring" for good.
 The counter now decides only whether a new take may be put up; a score goes
 to whichever take is on screen (`state.attempt.id`). `take-order.js` holds A's
 score back and cancels B: on the first version the screen stayed pending.
+
+## Codex on #76: no model into an open mic (v84)
+
+Codex's review of v83 (Build's *Now say it*): while a take was recording,
+Build's Listen still worked. `sayAloud` stops playback, not the recorder, and
+`Recorder.start()` asks for the mic with echo cancellation off (on purpose,
+since cancellation smears the waveform and pitch), so on the phone's speaker
+the model would be recorded and scored as hers. Yours and the word chips
+already refused while recording; Listen now does too. It is greyed while
+the mic is open and its handler refuses as well.
+
+The drill had the same gap: `playModel`, behind Listen and Slow, never
+looked at the recorder. It now refuses while the mic is open or opening,
+and `setModelButtons` greys the two buttons from the moment recording
+starts. A kept take re-renders the card, and a too-short one hands them
+back. `tools/checks/mic-listen.js` presses Listen (and Slow) with the mic
+open in both places, with every play spied on, and with a model clip
+loaded so that "nothing played" cannot just mean "nothing to play". Against
+v83 four of its eight assertions fail.
