@@ -121,3 +121,21 @@ The lesson for later batches: the climb was asked for and then outrun, so
 the Short tier is where new stories go by default unless she asks for
 harder. `tools/checks/content.js` asserts every Short story keeps its tier's
 promise and that the list shows every story.
+
+## Ten more in the middle (v82)
+
+Asked for as *"she loves the stories but would like more of the longer
+stories and the longest still stories. The hard stories are too hard for
+her, but she'll get there one day"*. So `historia-43` to `historia-47` are
+`longer` (six lines, four questions) and `historia-48` to `historia-52`
+are `long` (seven lines, five questions). None are `hard`. Seven are set in
+her reformer class (the first day and the banging carriage, the springs
+copied off Ana, the chair, grip socks, the springboard's straps, the eight
+o'clock class, three months on), and they use the words the El pilates unit
+gained at the same time. Three are elsewhere: the Christmas market and its
+caganer, the studio's Secret Santa, and a new neighbour, Pilar from Seville,
+whose dropped s's are flagged in the story itself. The banners now count
+20, 8, 11, 10, 3. `tools/checks/content.js` now holds every tier to its
+banner's length (it held only Short before), and opens `historia-52`.
+The lesson from the last two batches still stands: grow the tier she is
+reading, not the one above it.

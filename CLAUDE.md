@@ -295,13 +295,13 @@ state below changed, update this one.
 
 ## State
 
-- **v81 / `debolingo-v81`** — `js/version.js` first, `sw.js` second.
+- **v82 / `debolingo-v82`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then eight tiles:
   Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
   the streak and the cog.
 - The course is fifteen units behind Practice, Palabras (twenty-four lessons,
-  a hundred and twenty-one words) behind Words, and forty-two stories in five tiers.
+  a hundred and twenty-one words) behind Words, and fifty-two stories in five tiers.
 - Azure (key on the phone) does voices and scoring. The shared Worker does
   every AI call and the drawings.
 - v62 was a refactor with no intended change in behaviour: `app.js` split
@@ -349,4 +349,8 @@ state below changed, update this one.
 - v81: a take that finishes after a newer take has started is filed
   and scored but never replaces the newer one on screen (`takeSeq`).
   `notes/project.md`.
+- v82: El pilates gains four lessons on the reformer, the chair and the
+  springboard (`pilates-4` to `pilates-7`), and ten stories in Longer and
+  Longer still (`historia-43` to `historia-52`). `notes/content.md`,
+  `notes/stories.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
