@@ -106,8 +106,8 @@ Sobre mí's square, page and interview are gone, at the owner's request
 (December 2026, when the shared Gemini credit ran out and the interview was
 the page the family met the failure on). Removed: its route in `app.js`, the
 square and `data-about` handler in `path.js`, `interview` / `aboutCards` in
-`card-assistant.js`, and `about.js`'s precache line. `about.js` itself is still
-in the folder, imported by nothing — delete it at the next change. Kept on
+`card-assistant.js`, and `about.js`'s precache line. `about.js` itself stayed in
+the folder, imported by nothing, until v86 deleted it. Kept on
 purpose: `ABOUT_DECK` and the cards already written under it (All Phrases,
 Review), and the `aboutMe` store in the backup, so an old backup restores
 whole. Seven squares; the last, All Phrases, spans the row.
