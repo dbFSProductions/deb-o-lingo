@@ -53,12 +53,12 @@ const recordingAzure = `(${fakeAzure})();
 
   // Home: Review is a strip under the week, Build is a square, still eight.
   await page.waitForSelector(".tile");
-  ok((await page.$$(".tile")).length === 8, "eight squares");
+  ok((await page.$$(".tile")).length === 7, "seven squares (Sobre mí went at v85)");
   ok(!(await page.$(".tile[data-review]")), "Review is not a square any more");
   ok(await page.$(".week-strip + .review-strip[data-review]"), "Review is a strip straight under the week");
   ok(/Nothing due today/.test(await page.textContent("[data-review]")), "Review says nothing is due on a fresh start");
   const order = await page.$$eval(".tile", (els) => els.map((e) => e.querySelector(".tile-title").textContent));
-  ok(order[6] === "Build", `Build is the seventh square, where Review was: ${order}`);
+  ok(order[5] === "Build", `Build is the sixth square: ${order}`);
   const tops = await page.$$eval(".tile[data-open-build], .review-strip, .week-strip:not(.review-strip)", (els) => els.map((e) => [e.className, e.getBoundingClientRect().height]));
   const strip = tops.find(([c]) => c.includes("review-strip"))[1];
   const square = tops.find(([c]) => c.includes("tile"))[1];

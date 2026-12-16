@@ -9,7 +9,6 @@
 
 import { library, settings, progress, aboutMe, awards, stories, storageHealth } from "./store.js";
 import { state, stopEverything, view, toast } from "./core.js";
-import { renderAbout } from "./about.js";
 import { renderAdd, renderAddWord } from "./add.js";
 import { renderBuild, startBuild } from "./build.js";
 import { renderComplete, renderDrill } from "./drill.js";
@@ -85,7 +84,6 @@ export function render() {
   if (state.tab === "learn") {
     if (state.stage === "drill") return renderDrill();
     if (state.stage === "complete") return renderComplete();
-    if (state.stage === "about") return renderAbout();
     if (state.section === "phrases") return renderPhrases();
     if (state.section === "quick") return renderQuick();
     return renderPath(state.section);
