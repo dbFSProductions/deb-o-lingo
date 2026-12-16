@@ -87,7 +87,6 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `add.js` | Add a word (`renderAddWord`) and Add a card (`renderAdd`). |
 | `quick.js` | Quick: the ask box and the card it saves. |
 | `phrases.js` | All Phrases, the phrase sheet (`showPhrase`), the editor (`editPhrase`) and its AI rebuild. |
-| `about.js` | Sobre mí, removed at v85: imported by nothing, not precached; delete it. |
 | `prizes.js` | The study clock (`studyTick`, started at import), `checkAwards`, the celebration overlay, the Prizes page. |
 | `match.js` | Match, the pairs game. |
 | `build.js` | Build, the sentence game: frames from `FRAMES` (in `content.js`) filled with Palabras nouns, sentences from her cards, and *Now say it*. |
@@ -298,7 +297,7 @@ state below changed, update this one.
 
 ## State
 
-- **v85 / `debolingo-v85`** — `js/version.js` first, `sw.js` second.
+- **v86 / `debolingo-v86`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then seven tiles:
   Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
@@ -366,4 +365,5 @@ state below changed, update this one.
 - v85: Sobre mí removed — no square, no interview; the cards it wrote stay
   in All Phrases and Review, the `aboutMe` store stays in the backup.
   `notes/about-me.md`.
+- v86: `about.js` deleted.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
