@@ -19,8 +19,6 @@ const WORKER_ROUTES = {
   "/chat": (body) => (/SOUNDS|sounds like/i.test(JSON.stringify(body))
     ? { reply: "SOUNDS: ven-tanner\nPICTURE: A tanner called Ven climbs in through the window." }
     : { reply: "Because that is how it is said." }),
-  "/interview": { reply: "Where do you live?" },
-  "/about-cards": { cards: [{ ...CARD, text: "Vivo en Barcelona.", translation: "I live in Barcelona." }] },
 };
 
 (async () => {
@@ -134,19 +132,10 @@ const WORKER_ROUTES = {
   ok(await page.$("#record"), "the drill follows the gate");
   await page.click("#quit");
 
-  // Sobre mí: the interview asks by itself, an answer, a batch of cards.
+  // Sobre mí is gone (v85): no square.
   await home();
-  await page.click("[data-about]");
-  await page.waitForSelector("#about-form");
-  await page.waitForFunction(() => /Where do you live/.test(document.getElementById("about-log").textContent));
-  await page.fill("#about-answer", "In Barcelona.");
-  await page.click("#about-send");
-  await page.waitForFunction(() => !document.getElementById("about-make").disabled);
-  await page.click("#about-make");
-  await page.waitForSelector("#about-practise");
-  ok(called("/about-cards") === 1, "Sobre mí asked for its cards once");
-  await page.click("#about-back");
-  await page.waitForSelector(".tile");
+  ok(!(await page.$("[data-about]")), "no Sobre mí square");
+  ok((await page.$$(".tile")).length === 7, "seven squares");
 
   // Quick: ask, get the phrase, it is saved as it arrives.
   await page.click('[data-section="quick"]');

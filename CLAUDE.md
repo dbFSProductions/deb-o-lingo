@@ -87,7 +87,7 @@ module per page. Older notes that say "in app.js" mean one of these.
 | `add.js` | Add a word (`renderAddWord`) and Add a card (`renderAdd`). |
 | `quick.js` | Quick: the ask box and the card it saves. |
 | `phrases.js` | All Phrases, the phrase sheet (`showPhrase`), the editor (`editPhrase`) and its AI rebuild. |
-| `about.js` | Sobre mí: the interview and the cards it writes. |
+| `about.js` | Sobre mí, removed at v85: imported by nothing, not precached; delete it. |
 | `prizes.js` | The study clock (`studyTick`, started at import), `checkAwards`, the celebration overlay, the Prizes page. |
 | `match.js` | Match, the pairs game. |
 | `build.js` | Build, the sentence game: frames from `FRAMES` (in `content.js`) filled with Palabras nouns, sentences from her cards, and *Now say it*. |
@@ -113,7 +113,7 @@ To find where something lives: `grep -n "function name" docs/js/*.js`.
   call `render()`.
 - **`state.tab`** is `learn`, `add`, `add-word`, `prizes`, `match`, `build`,
   `stories`, `france` or `settings` (there is no tab bar; the name is historical). Inside `learn`,
-  **`state.stage`** is `path`, `drill`, `complete` or `about`, and
+  **`state.stage`** is `path`, `drill` or `complete`, and
   **`state.section`** is which tile you are behind: `null` for home,
   `practice`, `words`, `phrases`, `quick`. `state.lesson` is the queue being
   drilled; `state.story` and `state.match` are a story and a round in play.
@@ -215,7 +215,7 @@ tools/checks/run.sh smoke      # one of them
 dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 
 - `smoke.js` walks every page — a lesson with a recording scored by a fake
-  Azure, quiet mode, Words and Add a word, the shape gate, Sobre mí, Quick,
+  Azure, quiet mode, Words and Add a word, the shape gate, Quick,
   All Phrases and the editor, Add a card, Match, a story, Prizes, Settings —
   and fails on any console error. Run it after every change: a missing import
   shows up here.
@@ -298,10 +298,10 @@ state below changed, update this one.
 
 ## State
 
-- **v84 / `debolingo-v84`** — `js/version.js` first, `sw.js` second.
+- **v85 / `debolingo-v85`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
-  then eight tiles:
-  Practice, Words, Sobre mí, Quick, Match, Stories, Build, All Phrases; plus
+  then seven tiles:
+  Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
   the streak and the cog.
 - The course is fifteen units behind Practice, Palabras (twenty-four lessons,
   a hundred and twenty-one words) behind Words, and fifty-two stories in five tiers.
@@ -363,4 +363,7 @@ state below changed, update this one.
 - v84: Codex on #76 — nothing plays the model into an open mic: Build's
   Listen and the drill's Listen and Slow are greyed and refuse while
   recording. `notes/project.md`.
+- v85: Sobre mí removed — no square, no interview; the cards it wrote stay
+  in All Phrases and Review, the `aboutMe` store stays in the backup.
+  `notes/about-me.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.

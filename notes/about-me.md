@@ -99,3 +99,15 @@ and they are the answer to "AI-generated content from life context".
 Xerra has all of this except the reset-button point, in the same shape. Keep
 them in step; the divergences that are deliberate are the deck-vs-unit shape
 (it has a deck list, this has a path) and the Spanish name.
+
+## Removed (v85)
+
+Sobre mí's square, page and interview are gone, at the owner's request
+(December 2026, when the shared Gemini credit ran out and the interview was
+the page the family met the failure on). Removed: its route in `app.js`, the
+square and `data-about` handler in `path.js`, `interview` / `aboutCards` in
+`card-assistant.js`, and `about.js`'s precache line. `about.js` itself is still
+in the folder, imported by nothing — delete it at the next change. Kept on
+purpose: `ABOUT_DECK` and the cards already written under it (All Phrases,
+Review), and the `aboutMe` store in the backup, so an old backup restores
+whole. Seven squares; the last, All Phrases, spans the row.

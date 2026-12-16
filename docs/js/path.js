@@ -347,15 +347,8 @@ export function renderPath(section = null) {
     })
   );
 
-  /* The one tile that opens a page rather than a list: Sobre mí leads to the
-     interview that fills it, and its cards are listed there. */
-  view.querySelectorAll("[data-about]").forEach((button) =>
-    button.addEventListener("click", () => {
-      stopEverything();
-      state.stage = "about";
-      render();
-    })
-  );
+  /* Sobre mí's square, page and interview were removed at v85; the cards it
+     wrote stay in All Phrases and Review. notes/about-me.md. */
 
   const practice = document.getElementById("practice");
   if (practice) practice.onclick = () => startPractice();
@@ -484,7 +477,6 @@ export function renderPath(section = null) {
   }
 
   function tiles() {
-    const about = library.ownPhrases().filter((p) => p.deck === ABOUT_DECK && p.text.trim()).length;
     const count = (id) => {
       const found = allUnits().find((u) => u.id === id);
       return found ? found.lessons.reduce((n, l) => n + l.phrases.length, 0) : 0;
@@ -498,13 +490,6 @@ export function renderPath(section = null) {
       { key: "words", title: SECTION_TITLES.words.title, blurb: SECTION_TITLES.words.sub, colour: "purple",
         count: `${count("palabras")} words`,
         mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M3 16l5-4 4 3 3-2 6 5"/></svg>` },
-      { key: "about", title: ABOUT_DECK, blurb: "Cards written about you", colour: "green",
-        count: about
-          ? `${about} card${about === 1 ? "" : "s"} about you`
-          : settings.hasAssistant
-          ? "Tell it about you"
-          : "Needs the card builder",
-        mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>` },
       { key: "quick", title: "Quick", blurb: "A phrase you need right now", colour: "orange",
         count: asked ? `${asked} asked for` : "Ask for one",
         mark: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>` },
@@ -528,9 +513,7 @@ export function renderPath(section = null) {
           .map(
             (tile) => `
           <button class="tile tile-${tile.colour}" ${
-            tile.key === "about"
-              ? `data-about="1"`
-              : tile.key === "match"
+            tile.key === "match"
               ? `data-open-match="1"`
               : tile.key === "stories"
               ? `data-open-stories="1"`

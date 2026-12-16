@@ -6,14 +6,13 @@
 
 // Bumped with VERSION in js/version.js — Settings shows the two side by side,
 // so forgetting one of them shows up as two different numbers on screen.
-const VERSION = "debolingo-v84";
+const VERSION = "debolingo-v85";
 const SHELL = [
   "./",
   "./index.html",
   "./app.css",
   "./manifest.webmanifest",
   "./js/app.js",
-  "./js/about.js",
   "./js/add.js",
   "./js/ask.js",
   "./js/build.js",
