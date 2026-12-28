@@ -412,6 +412,15 @@ const BESIDE = { overrides: isEdit, notes: isListOfRecords, replies: isListOfRec
 /** A stored map by phrase id, with any entry of the wrong shape dropped. */
 const cleanMap = (data, fits) => Object.fromEntries(Object.entries(isRecord(data) ? data : {}).filter(([, value]) => fits(value)));
 
+/* The older goes, folded (`library.past`), as this app writes them. Anything
+   else is refused: read past, it would quietly cost the levels they hold up. */
+const isPast = (p) =>
+  isRecord(p) &&
+  [p.n, p.good, p.streak, p.missRun].every(Number.isFinite) &&
+  [p.best, p.first, p.last].every((value) => value == null || Number.isFinite(value)) &&
+  (p.day == null || typeof p.day === "string") &&
+  (p.pro == null || (Number.isFinite(p.pro.best) && isRecord(p.pro.tiers) && Object.values(p.pro.tiers).every((t) => Array.isArray(t) && t.length === 2 && t.every(Number.isFinite))));
+
 export function backupProblem(parsed) {
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return "That isn't a backup file.";
   /* A file with neither tag was written before them (legacy). One with
@@ -455,6 +464,10 @@ export function backupProblem(parsed) {
   }
   for (const [key, fits] of Object.entries(BESIDE)) {
     if (!Object.values(parsed[key] ?? {}).every(fits)) return `The ${key} in that file are damaged.`;
+  }
+  // Every backup in format 2 carries them; an earlier one never does.
+  if (parsed.past !== undefined || parsed.format >= 2) {
+    if (!isRecord(parsed.past) || !Object.values(parsed.past).every(isPast)) return "The older goes in that file are damaged.";
   }
   return null;
 }
@@ -1273,6 +1286,9 @@ export const library = {
   },
 
   applyBackup(parsed) {
+    /* The old history goes before anything is written: on a full phone nothing
+       fits beside it. `importJSON` has the copy that puts it back. */
+    localStorage.removeItem(KEYS.attempts);
     this.customPhrases = Array.isArray(parsed.customPhrases) ? parsed.customPhrases : [];
     this.attempts = Array.isArray(parsed.attempts) ? parsed.attempts : [];
     // Older backups predate stars and edits; absent is empty, not an error.
@@ -1285,9 +1301,7 @@ export const library = {
     // Before the goes are folded: which of them the prizes count hangs on its date.
     awards.replace(parsed.awards ?? {});
     this.saveCustom();
-    /* The old history goes before the new one is written, and a long one is
-       shortened before it is: a backup from a full phone must fit. */
-    localStorage.removeItem(KEYS.attempts);
+    // A long history is shortened before it is written: it must fit too.
     this.savePast();
     if (!this.prune()) this.saveAttempts();
     this.saveFavourites();
