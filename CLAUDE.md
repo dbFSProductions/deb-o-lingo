@@ -235,6 +235,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `codex-review.js`: Codex's review of that port — a backup names its app and
   a sister app's is refused, a take finished after Next stays with its card.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
+  ending with the app left open, its ribbon, and nothing scrolling sideways.
 - `build-say.js`: Build's card sentences (the pool, read by the app's own
   code) and Now say it, against the fake microphone and Azure.
 - `mic-listen.js`: Listen refuses while the mic is open, in Build and the drill.

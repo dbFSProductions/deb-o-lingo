@@ -72,6 +72,7 @@ view.addEventListener("click", (event) => {
 // ------------------------------------------------------------------ render
 
 export function render() {
+  applyFestiveTheme(); // each time: the season can start or end with the app left open
   // Sobre mí keeps the tab bar: it is a place you go, not a lesson you are in.
   const inLesson = state.tab === "learn" && (state.stage === "drill" || state.stage === "complete");
   document.body.classList.toggle("in-lesson", inLesson);
@@ -120,7 +121,6 @@ state.showTranslation = settings.showTranslationUpFront;
    midnight is the usual case — is written down quietly rather than thrown
    as a fanfare at boot. Nothing before `awards.since` counts at all. */
 checkAwards({ silent: true });
-applyFestiveTheme();
 render();
 
 // Voice list on Safari populates asynchronously.
