@@ -18,8 +18,8 @@ export const COURSE = [
     id: "saludos",
     title: "Saludos",
     subtitle: "Every day, with the doorman",
-    color: "#58cc02",
-    colorDark: "#46a302",
+    color: "var(--green)",
+    colorDark: "var(--green-dark)",
     lessons: [
       {
         id: "saludos-1",
@@ -150,8 +150,8 @@ export const COURSE = [
     id: "cafe",
     title: "El café",
     subtitle: "Coffee, water and wine",
-    color: "#1cb0f6",
-    colorDark: "#1899d6",
+    color: "var(--blue)",
+    colorDark: "var(--blue-dark)",
     lessons: [
       {
         id: "cafe-1",
@@ -282,8 +282,8 @@ export const COURSE = [
     id: "tapas",
     title: "Tapas",
     subtitle: "Ordering, sharing — and taking it home",
-    color: "#ff9600",
-    colorDark: "#e08600",
+    color: "var(--orange)",
+    colorDark: "var(--orange-dark)",
     lessons: [
       {
         id: "tapas-1",
@@ -414,8 +414,8 @@ export const COURSE = [
     id: "mercado",
     title: "El mercado",
     subtitle: "Counters, kilos and pointing",
-    color: "#ce82ff",
-    colorDark: "#a568cc",
+    color: "var(--purple)",
+    colorDark: "var(--purple-dark)",
     lessons: [
       {
         id: "mercado-1",
@@ -553,8 +553,8 @@ export const COURSE = [
     id: "precios",
     title: "Precios y números",
     subtitle: "Counting, prices and the time",
-    color: "#00c2b2",
-    colorDark: "#00a294",
+    color: "var(--teal)",
+    colorDark: "var(--teal-dark)",
     lessons: [
       {
         id: "precios-1",
@@ -726,8 +726,8 @@ export const COURSE = [
     id: "restaurante",
     title: "El restaurante",
     subtitle: "A table, the menu and the bill",
-    color: "#ff4b4b",
-    colorDark: "#d63d3d",
+    color: "var(--red)",
+    colorDark: "var(--red-dark)",
     lessons: [
       {
         id: "restaurante-1",
@@ -858,8 +858,8 @@ export const COURSE = [
     id: "compras",
     title: "De compras",
     subtitle: "The supermarket, the bakery and the fish counter",
-    color: "#58cc02",
-    colorDark: "#46a302",
+    color: "var(--green)",
+    colorDark: "var(--green-dark)",
     lessons: [
       {
         id: "compras-1",
@@ -990,8 +990,8 @@ export const COURSE = [
     id: "diario",
     title: "Cada día",
     subtitle: "Weather, neighbours and the lift",
-    color: "#1cb0f6",
-    colorDark: "#1899d6",
+    color: "var(--blue)",
+    colorDark: "var(--blue-dark)",
     lessons: [
       {
         id: "diario-1",
@@ -1130,8 +1130,8 @@ export const COURSE = [
     id: "vida",
     title: "La vida diaria",
     subtitle: "The pharmacy, the phone and things that break",
-    color: "#1cb0f6",
-    colorDark: "#1899d6",
+    color: "var(--blue)",
+    colorDark: "var(--blue-dark)",
     lessons: [
       {
         id: "vida-1",
@@ -1262,8 +1262,8 @@ export const COURSE = [
     id: "plantas",
     title: "Las plantas",
     subtitle: "Buying them, keeping them alive, showing them off",
-    color: "#58cc02",
-    colorDark: "#46a302",
+    color: "var(--green)",
+    colorDark: "var(--green-dark)",
     lessons: [
       {
         id: "plantas-1",
@@ -1394,8 +1394,8 @@ export const COURSE = [
     id: "piso",
     title: "Buscar piso",
     subtitle: "The advert, the viewing and the deposit",
-    color: "#ff9600",
-    colorDark: "#e08600",
+    color: "var(--orange)",
+    colorDark: "var(--orange-dark)",
     lessons: [
       {
         id: "piso-1",
@@ -1526,8 +1526,8 @@ export const COURSE = [
     id: "ciudad",
     title: "Por la ciudad",
     subtitle: "Asking the way, understanding the answer, getting there",
-    color: "#00c2b2",
-    colorDark: "#00a294",
+    color: "var(--teal)",
+    colorDark: "var(--teal-dark)",
     lessons: [
       {
         id: "ciudad-1",
@@ -1661,8 +1661,8 @@ export const COURSE = [
     id: "fiestas",
     title: "Las fiestas",
     subtitle: "Thanksgiving, Christmas, the grapes and the Kings",
-    color: "#ce82ff",
-    colorDark: "#a568cc",
+    color: "var(--purple)",
+    colorDark: "var(--purple-dark)",
     lessons: [
       {
         id: "fiestas-1",
@@ -1799,8 +1799,8 @@ export const COURSE = [
     id: "pilates",
     title: "El pilates",
     subtitle: "What the instructor says, and what you say back",
-    color: "#00c2b2",
-    colorDark: "#00a294",
+    color: "var(--teal)",
+    colorDark: "var(--teal-dark)",
     lessons: [
       {
         id: "pilates-1",
@@ -2115,8 +2115,8 @@ export const COURSE = [
     id: "pasado",
     title: "El pasado",
     subtitle: "Dot in a box, line — or reaching now?",
-    color: "#ff4b4b",
-    colorDark: "#d63d3d",
+    color: "var(--red)",
+    colorDark: "var(--red-dark)",
     lessons: [
       {
         id: "pasado-1",

@@ -8,7 +8,7 @@
 // the streak record what Deb has done, they don't gate what she may do next.
 
 import { library, settings, progress, aboutMe, awards, stories, storageHealth } from "./store.js";
-import { state, stopEverything, view, toast } from "./core.js";
+import { applyFestiveTheme, state, stopEverything, view, toast } from "./core.js";
 import { renderAdd, renderAddWord } from "./add.js";
 import { renderBuild, startBuild } from "./build.js";
 import { renderComplete, renderDrill } from "./drill.js";
@@ -120,6 +120,7 @@ state.showTranslation = settings.showTranslationUpFront;
    midnight is the usual case — is written down quietly rather than thrown
    as a fanfare at boot. Nothing before `awards.since` counts at all. */
 checkAwards({ silent: true });
+applyFestiveTheme();
 render();
 
 // Voice list on Safari populates asynchronously.
