@@ -340,9 +340,9 @@ speaker's — Deb's own best will sit wherever it sits. The whole history is
 re-read this way, so some cards that crossed into Level two on v76's kinder
 numbers will need their good goes again.
 
-## The Record button, silent goes, and sounds that follow you (v87)
+## The Record button, silent goes, and sounds that follow you (v88)
 
-Xerra's December 2026 code review (its v188) found bugs in code this app
+Xerra's December 2026 code review (its v189) found bugs in code this app
 shares. The ones that were here too, and what was done:
 
 - **The Record button went out while still recording** if the card was

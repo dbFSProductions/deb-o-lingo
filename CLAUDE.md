@@ -235,6 +235,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `codex-review.js`: Codex's review of that port — a backup names its app and
   a sister app's is refused, a take finished after Next stays with its card.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
+  ending with the app left open, its ribbon, and nothing scrolling sideways.
 - `drill-fixes.js`: the bugs from Xerra's December 2026 review that were here
   too — the Record button mid-take, silent goes, a full phone, sound after
   leaving a page, an English-only word.
@@ -300,7 +302,7 @@ state below changed, update this one.
 
 ## State
 
-- **v87 / `debolingo-v87`** — `js/version.js` first, `sw.js` second.
+- **v88 / `debolingo-v88`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then seven tiles:
   Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
@@ -369,7 +371,12 @@ state below changed, update this one.
   in All Phrases and Review, the `aboutMe` store stays in the backup.
   `notes/about-me.md`.
 - v86: `about.js` deleted.
-- v87: bugs shared with Xerra (its v188) — the Record button follows the
+- v87: Warm Mediterranean & Tactile UI refresh (Plus Jakarta Sans + Fraunces
+  vendored fonts, elevated cards, refined Review strip) plus auto-expiring
+  seasonal festive overlay (Dec 15 – Jan 11: Navidad / Año Nuevo / Reyes, with
+  Perico's golden Three Kings crown and `?festive=0 | xmas | newyear | kings`
+  preview switches).
+- v88: bugs shared with Xerra (its v189) — the Record button follows the
   recorder, a go Azure heard nothing in no longer counts (`scoringFailed`),
   sound asked for on a page you have left is dropped (`soundTicket`).
   `notes/drill.md`.
