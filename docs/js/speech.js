@@ -178,7 +178,12 @@ export const browserSpeech = {
     utterance.rate = rate;
     let started = false;
     utterance.onstart = () => (started = true);
-    utterance.onerror = () => onSilent?.();
+    this.current = utterance;
+    utterance.onerror = (event) => {
+      // Cancelling a voice sends it an error too. Cut off is not silent.
+      if (this.current !== utterance || event?.error === "interrupted" || event?.error === "canceled") return;
+      onSilent?.();
+    };
     window.speechSynthesis.speak(utterance);
     if (onSilent) {
       this.silentTimer = setTimeout(() => {
@@ -192,6 +197,7 @@ export const browserSpeech = {
   stop() {
     // Stopped is not silent: no "No sound came out" for a voice you cut off.
     clearTimeout(this.silentTimer);
+    this.current = null;
     window.speechSynthesis?.cancel();
   },
 };
@@ -200,8 +206,14 @@ export const browserSpeech = {
 
 export const scoring = {
   lastError: null,
-  // True only when Azure ran and heard no speech; a failed connection is not that.
-  lastNoMatch: false,
+  /* The recordings Azure ran on and heard no speech in (NoMatch), kept by
+     recording because two goes can be in flight at once: a single flag let one
+     go read the other's answer. A failed connection is not in here: that go
+     was spoken, just not scored. */
+  silent: new WeakSet(),
+  heardNothing(recordingBlob) {
+    return this.silent.has(recordingBlob);
+  },
 
   /**
    * Pronunciation assessment for one recording. Spanish is one of Azure's
@@ -209,7 +221,6 @@ export const scoring = {
    */
   async score(recordingBlob, phrase, settings) {
     this.lastError = null;
-    this.lastNoMatch = false;
     if (!settings.hasAzure) {
       this.lastError = "Scoring needs an Azure key — add one in Settings.";
       return null;
@@ -251,7 +262,7 @@ export const scoring = {
       });
 
       if (result.reason === SDK.ResultReason.NoMatch) {
-        this.lastNoMatch = true;
+        this.silent.add(recordingBlob);
         this.lastError =
           "Azure couldn't make out any speech — try again, a bit closer to the mic.";
         return null;

@@ -116,6 +116,7 @@ const { ok, done } = tally("drill-fixes");
   await press("#quiet-toggle");
   await page.waitForTimeout(100);
   ok(!(await button()).live, "switching to quiet mode stops the recording");
+  ok(await page.$("#listen:not([disabled])") && await page.$("#slow:not([disabled])"), "and Listen and Slow come back");
 
   // --- Quiet mode: typing before the model's voice has loaded.
   await begin(2);
@@ -191,13 +192,42 @@ const { ok, done } = tally("drill-fixes");
   ok(heard.good === 1, `a heard one counts (${JSON.stringify(heard)})`);
   await page.evaluate(async () => {
     const { scoring } = await import("/js/speech.js");
-    scoring.score = async () => { scoring.lastNoMatch = false; return null; };
+    scoring.score = async () => null;
   });
   await take();
   await page.waitForTimeout(300);
   await until("scored");
   ok((await tallyOf()).good === 2, "and so does one that couldn't be scored for want of a signal");
   await page.evaluate(async () => { (await import("/js/speech.js")).scoring.score = window.__real.score; });
+
+  // --- Two goes at once: the first loses the signal after Azure heard nothing
+  // in the second. Only the second is the silent one.
+  await page.evaluate(() => {
+    const Real = SpeechSDK.SpeechRecognizer;
+    let made = 0;
+    window.__answers = [];
+    window.__recogniser = Real;
+    SpeechSDK.SpeechRecognizer = function (config) {
+      Real.call(this, config);
+      const second = made++ === 1;
+      this.recognizeOnceAsync = (heard, failed) =>
+        setTimeout(() => {
+          window.__answers.push(second ? "second" : "first");
+          if (second) heard({ reason: 0, text: "" });
+          else failed("Failed to fetch");
+        }, second ? 30 : 3000);
+    };
+  });
+  const goesFor = (id) => page.evaluate(async (id) => (await import("/js/store.js")).library.attemptsFor(id).map((a) => ({ id: a.id, at: a.recordedAt, silent: Boolean(a.scoringFailed) })), id);
+  const earlier = (await goesFor(ids[1])).map((a) => a.id);
+  await take();
+  await page.waitForTimeout(500);
+  await take();
+  await page.waitForTimeout(4500);
+  const pair = (await goesFor(ids[1])).filter((a) => !earlier.includes(a.id)).sort((a, b) => a.at.localeCompare(b.at));
+  const order = await page.evaluate(() => { SpeechSDK.SpeechRecognizer = window.__recogniser; return window.__answers; });
+  ok(order[0] === "second" && order.length > 1, `the second go is answered first (${order.join()})`);
+  ok(pair.length === 2 && !pair[0].silent && pair[1].silent, `a go keeps its own answer (${JSON.stringify(pair.map((a) => a.silent))})`);
 
   // --- The phone can't store the recording.
   await page.evaluate(async () => {
@@ -280,6 +310,71 @@ const { ok, done } = tally("drill-fixes");
     }, stop);
   ok((await silence(false)) === 1, "a voice that never speaks is reported");
   ok((await silence(true)) === 0, "one you stopped is not");
+
+  /* Cancelling a voice that is already talking sends it an error (the web
+     standard says "interrupted"); a real failure sends one too. */
+  const errored = (how) =>
+    page.evaluate(async (how) => {
+      const { browserSpeech } = await import("/js/speech.js");
+      const synth = window.speechSynthesis;
+      const real = { speak: synth.speak, cancel: synth.cancel };
+      const put = (name, value) => Object.defineProperty(synth, name, { value, configurable: true, writable: true });
+      let talking = null;
+      let said = 0;
+      const end = (error) => {
+        const was = talking;
+        talking = null;
+        if (was) setTimeout(() => was.onerror?.({ error }), 10);
+      };
+      put("speak", (u) => { talking = u; setTimeout(() => u.onstart?.(), 10); });
+      put("cancel", () => end(how === "odd" ? "unknown" : "interrupted"));
+      browserSpeech.speak("Hola", "es-ES", { onSilent: () => said++ });
+      await new Promise((r) => setTimeout(r, 100));
+      if (how === "fails") end("synthesis-failed");
+      else if (how === "again") browserSpeech.speak("Adiós", "es-ES", { onSilent: () => said++ });
+      else browserSpeech.stop();
+      await new Promise((r) => setTimeout(r, 100));
+      const count = said;
+      browserSpeech.stop();
+      put("speak", real.speak);
+      put("cancel", real.cancel);
+      return count;
+    }, how);
+  ok((await errored("stop")) === 0, "nor one stopped while it was talking");
+  ok((await errored("odd")) === 0, "whatever the phone calls it");
+  ok((await errored("again")) === 0, "nor one cut off by the next Listen");
+  ok((await errored("fails")) === 1, "a voice that breaks still is");
+
+  // --- France: a phrase, another, then the first again, all still loading.
+  const french = await page.evaluate(async () => {
+    const { player } = await import("/js/core.js");
+    const { speech } = await import("/js/speech.js");
+    const { openFrance } = await import("/js/france.js");
+    const real = { model: speech.modelAudio, play: player.play };
+    const waiting = [];
+    const played = [];
+    speech.modelAudio = ({ text }) => new Promise((done) => waiting.push(() => done(text)));
+    player.play = async (text) => played.push(text);
+    openFrance();
+    waiting.length = 0; // the page saving its first clip for offline
+    const rows = [...document.querySelectorAll("[data-french]")];
+    const names = rows.slice(0, 2).map((r) => r.querySelector(".france-fr").textContent);
+    rows[0].click();
+    rows[1].click();
+    rows[0].click();
+    rows[0].click();
+    const asked = waiting.length;
+    waiting[0]();
+    await new Promise((r) => setTimeout(r, 20));
+    const midway = rows[0].dataset.busy;
+    waiting.slice(1).forEach((go) => go());
+    await new Promise((r) => setTimeout(r, 50));
+    speech.modelAudio = real.model;
+    player.play = real.play;
+    return { played, names, asked, midway, busy: rows.some((r) => r.dataset.busy === "1") };
+  });
+  ok(french.played.join() === french.names[0], `France plays the last phrase tapped, once (${JSON.stringify(french)})`);
+  ok(french.asked === 3 && french.midway === "1" && !french.busy, `a second tap on it while it loads adds nothing, and the busy mark is right (${JSON.stringify(french)})`);
 
   // --- Add a word with only the English, and Save and practise now.
   await page.evaluate(async () => {

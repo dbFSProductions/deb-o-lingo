@@ -114,11 +114,15 @@ async function saveForOffline() {
   }
 }
 
+const loading = new WeakMap(); // button -> is the clip it is waiting for still wanted?
+
 async function say(button, text) {
-  if (button.dataset.busy === "1") return;
+  // As `sayAloud`: a second tap adds nothing only while its own clip is still wanted.
+  if (button.dataset.busy === "1" && loading.get(button)?.()) return;
   player.stop();
   browserSpeech.stop();
   const wanted = soundTicket();
+  loading.set(button, wanted);
   button.dataset.busy = "1";
   button.classList.add("busy");
   try {
@@ -130,7 +134,9 @@ async function say(button, text) {
   } catch (error) {
     if (error?.name !== "AbortError") toast("Couldn't play that.");
   } finally {
-    button.dataset.busy = "0";
-    button.classList.remove("busy");
+    if (loading.get(button) === wanted) {
+      button.dataset.busy = "0";
+      button.classList.remove("busy");
+    }
   }
 }

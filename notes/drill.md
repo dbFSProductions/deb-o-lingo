@@ -356,9 +356,12 @@ shares. The ones that were here too, and what was done:
   marked `scoringFailed`, but no longer moves level two or Review.
   A go that couldn't be scored for any other reason (no key, no signal) counts
   as before.
+  "Heard nothing" is kept by recording (`scoring.heardNothing`), not in one
+  flag: with two goes being scored at once, one read the other's answer.
 - **Quiet mode wiped what you were typing** when the model's voice arrived.
   Only the line under Listen is repainted now, and a half-written answer also
-  survives the picture hint. Turning quiet mode on mid-take stops the take.
+  survives the picture hint. Turning quiet mode on mid-take stops the take,
+  and gives Listen and Slow back.
 - **A card missed in Review could vanish for three days**: editing it shows it
   again, and showing puts a card aside. Not if it has had a go today.
 - **Listen carried on after you left the page.** `soundTicket` in `core.js`: a
@@ -366,7 +369,8 @@ shares. The ones that were here too, and what was done:
   before it arrives. `Player.playToken` does the same while a clip is being
   levelled (`audio.js`, still identical in the three sister apps).
 - **"No sound came out" for a voice you had cut off**: `browserSpeech.stop()`
-  now cancels that warning too.
+  now cancels that warning too, and an error the phone sends a voice because
+  it was cut off is no longer taken for silence.
 - **Save and practise now with only the English** threw you off the page with
   "Nothing to practise yet". Now nothing is saved, what is typed stays, and it
   says what is missing (or to keep just the English with the other button).

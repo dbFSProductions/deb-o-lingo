@@ -559,7 +559,10 @@ export function renderDrill() {
     }`;
 
   // Quiet mode has no Record button, so nothing to stop a take with.
-  if ((recording || state.recorder.isStarting) && !document.getElementById("record")) stopEverything();
+  if ((recording || state.recorder.isStarting) && !document.getElementById("record")) {
+    stopEverything();
+    setModelButtons(true); // drawn greyed, while it was still recording
+  }
 
   document.getElementById("quit").onclick = quitLesson;
 
@@ -1055,7 +1058,7 @@ async function handleRecording({ blob, duration }, take) {
   }
 
   const result = await scoring.score(blob, phrase, settings);
-  if (!result && scoring.lastNoMatch) {
+  if (!result && scoring.heardNothing(blob)) {
     // Azure ran and heard nothing: kept, but not a good go and no review done.
     attempt.scoringFailed = true;
     library.updateAttempt(attempt);
