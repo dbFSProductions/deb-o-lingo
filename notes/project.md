@@ -238,9 +238,9 @@ open in both places, with every play spied on, and with a model clip
 loaded so that "nothing played" cannot just mean "nothing to play". Against
 v83 four of its eight assertions fail.
 
-## v88 — the history has a limit, and a refused save changes nothing
+## v89 — the history has a limit, and a refused save changes nothing
 
-From Xerra's v187, after its review of 28 December 2026 (*"We should be able to
+From Xerra's v190, after its review of 28 December 2026 (*"We should be able to
 purge old attempts, there's no point keeping recordings beyond 5 old"*).
 
 **The newest five goes of each phrase are kept**, and everything from today

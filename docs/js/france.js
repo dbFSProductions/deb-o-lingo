@@ -9,7 +9,7 @@
 // `notes/france.md` has the reasoning.
 
 import { settings } from "./store.js";
-import { esc, homeLink, noVoice, player, state, stopEverything, toast, view } from "./core.js";
+import { esc, homeLink, noVoice, player, state, stopEverything, toast, view, soundTicket } from "./core.js";
 import { speech, browserSpeech } from "./speech.js";
 import { render } from "./app.js";
 
@@ -114,21 +114,29 @@ async function saveForOffline() {
   }
 }
 
+const loading = new WeakMap(); // button -> is the clip it is waiting for still wanted?
+
 async function say(button, text) {
+  // As `sayAloud`: a second tap adds nothing only while its own clip is still wanted.
+  if (button.dataset.busy === "1" && loading.get(button)?.()) return;
   player.stop();
   browserSpeech.stop();
-  if (button.dataset.busy === "1") return;
+  const wanted = soundTicket();
+  loading.set(button, wanted);
   button.dataset.busy = "1";
   button.classList.add("busy");
   try {
     const blob = await speech.modelAudio({ text, language: LANGUAGE }, frenchSettings());
+    if (!wanted()) return;
     if (blob) await player.play(blob);
     else if (browserSpeech.available(LANGUAGE)) browserSpeech.speak(text, LANGUAGE, { onSilent: noVoice });
     else noVoice();
-  } catch {
-    toast("Couldn't play that.");
+  } catch (error) {
+    if (error?.name !== "AbortError") toast("Couldn't play that.");
   } finally {
-    button.dataset.busy = "0";
-    button.classList.remove("busy");
+    if (loading.get(button) === wanted) {
+      button.dataset.busy = "0";
+      button.classList.remove("busy");
+    }
   }
 }

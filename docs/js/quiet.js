@@ -167,7 +167,7 @@ export function typeBox(phrase, asking) {
     <div class="quiet-answer">
       <label class="field">
         <span>Your answer</span>
-        <textarea id="quiet-input" rows="1" lang="${esc(phrase.language ?? COURSE_LANGUAGE)}"
+        <textarea id="quiet-input" data-phrase="${esc(phrase.id)}" rows="1" lang="${esc(phrase.language ?? COURSE_LANGUAGE)}"
                   autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
       </label>
       <button class="btn btn-primary" id="quiet-check" style="width:100%">Check</button>

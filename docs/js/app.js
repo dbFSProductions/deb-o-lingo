@@ -8,7 +8,7 @@
 // the streak record what Deb has done, they don't gate what she may do next.
 
 import { library, settings, progress, aboutMe, awards, stories, storageHealth } from "./store.js";
-import { state, stopEverything, view, toast } from "./core.js";
+import { applyFestiveTheme, state, stopEverything, view, toast } from "./core.js";
 import { renderAdd, renderAddWord } from "./add.js";
 import { renderBuild, startBuild } from "./build.js";
 import { renderComplete, renderDrill } from "./drill.js";
@@ -72,6 +72,7 @@ view.addEventListener("click", (event) => {
 // ------------------------------------------------------------------ render
 
 export function render() {
+  applyFestiveTheme(); // each time: the season can start or end with the app left open
   // Sobre mí keeps the tab bar: it is a place you go, not a lesson you are in.
   const inLesson = state.tab === "learn" && (state.stage === "drill" || state.stage === "complete");
   document.body.classList.toggle("in-lesson", inLesson);

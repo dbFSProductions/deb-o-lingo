@@ -4,7 +4,7 @@ import {
   library, progress, awards, localDay, monthPlus, DAY_DONE_SECONDS, WEEK_NEEDS, MONTH_MISSES,
   SEASON_MONTHS, WEEK_STARTS, PRO_TIERS, MATCH_TIERS,
 } from "./store.js";
-import { esc, homeLink, state, stopEverything, toast, view } from "./core.js";
+import { esc, festiveSeason, homeLink, state, stopEverything, toast, view } from "./core.js";
 import { render } from "./app.js";
 
 // ------------------------------------------------------------------ prizes
@@ -175,7 +175,9 @@ function prizeInfo(id) {
 }
 
 export function confettiHTML() {
-  const colors = ["var(--green)", "var(--blue)", "var(--gold)", "var(--orange)", "var(--purple)"];
+  const colors = festiveSeason()
+    ? ["var(--red)", "var(--green)", "var(--gold)", "var(--purple)", "#fff8e7"]
+    : ["var(--green)", "var(--blue)", "var(--gold)", "var(--orange)", "var(--purple)"];
   const bits = Array.from({ length: 36 }, (_, i) => {
     const left = Math.random() * 100;
     const delay = Math.random() * 0.9;

@@ -237,6 +237,11 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
 - `history-limit.js`: five goes a phrase, with the same level, Review and prizes as
   the whole history gives; a full phone rescued; refused deletes and restores.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
+- `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
+  ending with the app left open, its ribbon, and nothing scrolling sideways.
+- `drill-fixes.js`: the bugs from Xerra's December 2026 review that were here
+  too — the Record button mid-take, silent goes, a full phone, sound after
+  leaving a page, an English-only word.
 - `build-say.js`: Build's card sentences (the pool, read by the app's own
   code) and Now say it, against the fake microphone and Azure.
 - `mic-listen.js`: Listen refuses while the mic is open, in Build and the drill.
@@ -299,7 +304,7 @@ state below changed, update this one.
 
 ## State
 
-- **v88 / `debolingo-v88`** — `js/version.js` first, `sw.js` second.
+- **v89 / `debolingo-v89`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then seven tiles:
   Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
@@ -368,8 +373,17 @@ state below changed, update this one.
   in All Phrases and Review, the `aboutMe` store stays in the backup.
   `notes/about-me.md`.
 - v86: `about.js` deleted.
-- v88: the newest five goes of each phrase are kept, older ones folded into
+- v87: Warm Mediterranean & Tactile UI refresh (Plus Jakarta Sans + Fraunces
+  vendored fonts, elevated cards, refined Review strip) plus auto-expiring
+  seasonal festive overlay (Dec 15 – Jan 11: Navidad / Año Nuevo / Reyes, with
+  Perico's golden Three Kings crown and `?festive=0 | xmas | newyear | kings`
+  preview switches).
+- v88: bugs shared with Xerra (its v189) — the Record button follows the
+  recorder, a go Azure heard nothing in no longer counts (`scoringFailed`),
+  sound asked for on a page you have left is dropped (`soundTicket`).
+  `notes/drill.md`.
+- v89: the newest five goes of each phrase are kept, older ones folded into
   `library.past` so levels, Review and the prizes don't change; a delete or a
   restore the phone refuses changes nothing (backup format 2). From Xerra's
-  v187. `notes/project.md`.
+  v190. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
