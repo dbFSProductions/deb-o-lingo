@@ -206,7 +206,8 @@ async function loadPhrase() {
      out (`recordAttempt`), so what stays aside is a card typed in quiet mode
      or passed with Next — which used to stay due and fill the next session
      with the same ten. See `library.aside`. */
-  if (phrase && state.lesson?.review) library.setAside([phrase.id]);
+  // Not when it is shown again after a go today (Edit does that): the go decides its day.
+  if (phrase && state.lesson?.review && !library.saidToday(phrase.id)) library.setAside([phrase.id]);
   if (task === "echo") {
     state.task = "echo";
     state.recall = false;
@@ -244,7 +245,36 @@ async function loadPhrase() {
       state.modelAnalysis = null;
     }
   }
-  if (state.stage === "drill") render();
+  if (state.stage !== "drill") return;
+  if (!answerStarted()) return render();
+  document.getElementById("model-status").innerHTML = modelStatusHtml({ asking: state.recall && !state.revealed, quiet: true });
+}
+
+/* Is an answer being written in quiet mode? A repaint would take the box, and
+   with it the keyboard, which iOS will not bring back without a tap. */
+function answerStarted() {
+  const box = document.getElementById("quiet-input");
+  return Boolean(box && (box.value || document.activeElement === box));
+}
+
+/* The line under Listen: loading, what went wrong, or whose voice it is. */
+function modelStatusHtml({ asking, quiet }) {
+  const hasModel = Boolean(state.modelBlob);
+  if (asking) return "";
+  if (state.loadingModel) {
+    return `<p class="small muted" style="margin-top:10px"><span class="spinner"></span> Generating audio…</p>`;
+  }
+  if (hasModel) return "";
+  if (settings.hasAzure && speech.lastError) {
+    return `<div class="notice bad" style="margin-top:10px">${esc(speech.lastError)}</div>`;
+  }
+  /* Quiet mode never records, so there is nothing for Azure to compare or
+     score and saying so would be answering a question nobody asked. */
+  return `<div class="notice" style="margin-top:10px">${
+    quiet
+      ? "Using the browser voice. The real voices need an Azure key."
+      : "Using the browser voice. Comparison and scoring need an Azure key."
+  }</div>`;
 }
 
 export function renderDrill() {
@@ -262,7 +292,9 @@ export function renderDrill() {
   const total = lesson.queue.length;
   const filled = lesson.index + (state.banner ? 1 : 0);
   const pct = Math.round((filled / total) * 100);
-  const hasModel = Boolean(state.modelBlob);
+  /* A repaint can land mid-take (the last go's score, the model audio, Show
+     meaning), and the button has to go on saying it is recording. */
+  const recording = state.recorder.isRecording;
   // Still being asked: the Spanish, the tip and the model audio are all
   // withheld, because any of the three answers the question.
   const asking = state.recall && !state.revealed;
@@ -342,6 +374,11 @@ export function renderDrill() {
     window.scrollTo(0, scrollY);
     return;
   }
+
+  /* What is half-written in the quiet box outlives a repaint of the same card
+     (the picture hint). */
+  const writing = document.getElementById("quiet-input");
+  const draft = writing?.dataset.phrase === phrase.id ? writing.value : "";
 
   view.innerHTML = `
     <div class="lesson-top">
@@ -460,8 +497,8 @@ export function renderDrill() {
       asking
         ? `<button class="btn btn-big" id="show-me" style="margin-top:0">👀 Show me</button>`
         : `<div class="btn-row">
-             <button class="btn btn-primary" id="listen">🔊 Listen</button>
-             <button class="btn" id="slow">🐢 Slow</button>
+             <button class="btn btn-primary" id="listen" ${recording ? "disabled" : ""}>🔊 Listen</button>
+             <button class="btn" id="slow" ${recording ? "disabled" : ""}>🐢 Slow</button>
            </div>${
              /* By ear is a task, not a wall: the Spanish is one tap away, and
                 looking turns the card back into the one she reads aloud. */
@@ -470,24 +507,7 @@ export function renderDrill() {
                : ""
            }`
     }
-    ${
-      asking
-        ? ""
-        : state.loadingModel
-        ? `<p class="small muted" style="margin-top:10px"><span class="spinner"></span> Generating audio…</p>`
-        : !hasModel && settings.hasAzure && speech.lastError
-        ? `<div class="notice bad" style="margin-top:10px">${esc(speech.lastError)}</div>`
-        : !hasModel
-        ? `<div class="notice" style="margin-top:10px">${
-            /* Quiet mode never records, so there is nothing for Azure to
-               compare or score and saying so would be answering a question
-               nobody asked. */
-            quiet
-              ? "Using the browser voice. The real voices need an Azure key."
-              : "Using the browser voice. Comparison and scoring need an Azure key."
-          }</div>`
-        : ""
-    }
+    <div id="model-status">${modelStatusHtml({ asking, quiet })}</div>
 
     ${
       /* The one swap the mode is built on. Everything else here is a thing
@@ -497,7 +517,7 @@ export function renderDrill() {
           ? typeBox(phrase, asking)
           : typedVerdict()
         : `<div class="record-wrap">
-      <button class="record" id="record" aria-label="Record">
+      <button class="record${recording ? " recording" : ""}" id="record" aria-label="${recording ? "Stop recording" : "Record"}">
         <span class="record-ring" id="ring"></span>
         <svg viewBox="0 0 24 24" id="record-icon"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z"/><path d="M19 11a7 7 0 0 1-14 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 18v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </button>
@@ -538,6 +558,9 @@ export function renderDrill() {
       state.banner ? "" : `<button class="btn" id="next" style="width:100%;margin-top:14px">Next →</button>`
     }`;
 
+  // Quiet mode has no Record button, so nothing to stop a take with.
+  if ((recording || state.recorder.isStarting) && !document.getElementById("record")) stopEverything();
+
   document.getElementById("quit").onclick = quitLesson;
 
   /* Editing from inside the lesson, for the card you have just heard and
@@ -577,6 +600,7 @@ export function renderDrill() {
     render();
   };
   if (typeField) {
+    typeField.value = draft;
     autosize(typeField);
     typeField.addEventListener("input", () => autosize(typeField));
     /* One phrase, one line: Enter is Check. Shift+Enter still breaks a line,
@@ -907,15 +931,19 @@ function setModelButtons(enabled) {
    scored under its own card, but never put on screen over the newer one. */
 let takeSeq = 0;
 
-async function toggleRecording() {
-  const button = document.getElementById("record");
+/* The button and its line are looked up each time they are written to, never
+   held: any repaint during the waits below replaces both. */
+function paintRecord(recording, text = null) {
+  document.getElementById("record")?.classList.toggle("recording", recording);
   const label = document.getElementById("record-label");
+  if (label && text != null) label.textContent = text;
+}
 
+async function toggleRecording() {
   if (state.recorder.isRecording) {
     clearInterval(state.levelTimer);
     state.levelTimer = null;
-    button.classList.remove("recording");
-    label.textContent = "Working on it…";
+    paintRecord(false, "Working on it…");
     /* The card is read before the wait, not after it (Xerra's v182, Codex's
        review): Next or Skip tapped while Stop finished used to file card A's
        take against card B. The question's state and the model's melody are
@@ -929,8 +957,8 @@ async function toggleRecording() {
     };
     const result = await state.recorder.stop();
     if (!result) {
-      if (currentPhrase() === take.phrase) {
-        label.textContent = "Too short — try again";
+      if (currentPhrase() === take.phrase && take.seq === takeSeq) {
+        paintRecord(false, "Too short — try again");
         setModelButtons(true);
       }
       return;
@@ -955,13 +983,13 @@ async function toggleRecording() {
     return;
   }
 
-  button.classList.add("recording");
+  paintRecord(true);
   setModelButtons(false);
-  const ring = document.getElementById("ring");
   state.levelTimer = setInterval(() => {
     const level = state.recorder.level();
+    const ring = document.getElementById("ring");
     if (ring) ring.style.transform = `scale(${1 + level * 0.35})`;
-    if (label) label.textContent = `Recording… ${state.recorder.elapsed().toFixed(1)}s`;
+    paintRecord(true, `Recording… ${state.recorder.elapsed().toFixed(1)}s`);
   }, 60);
 }
 
@@ -996,7 +1024,13 @@ async function handleRecording({ blob, duration }, take) {
     engine: "Not scored",
   };
 
-  await audioStore.putRecording(attempt.id, blob);
+  /* The go counts even if its audio can't be kept: it is still in hand to be
+     shown and scored. This used to throw, leaving "Working on it…" for good. */
+  try {
+    await audioStore.putRecording(attempt.id, blob);
+  } catch {
+    toast("The phone couldn't keep that recording, so you can't replay it later. The go still counts.", 4500);
+  }
   library.recordAttempt(attempt);
 
   let analysis = null;
@@ -1021,6 +1055,11 @@ async function handleRecording({ blob, duration }, take) {
   }
 
   const result = await scoring.score(blob, phrase, settings);
+  if (!result && scoring.lastNoMatch) {
+    // Azure ran and heard nothing: kept, but not a good go and no review done.
+    attempt.scoringFailed = true;
+    library.updateAttempt(attempt);
+  }
   /* The score goes to the take on screen, whichever it is: the counter only
      decides whether a *new* take may be put up (Codex, #178 — a retake that
      failed or was too short left this one's score pending for good). */
@@ -1054,7 +1093,7 @@ async function handleRecording({ blob, duration }, take) {
     state.banner = { kind: "neutral", score: null };
   }
   render();
-  announceLevelUp(phrase);
+  if (!attempt.scoringFailed) announceLevelUp(phrase);
   // The pronunciation prizes read Azure's blend off the attempt just saved.
   checkAwards();
 }

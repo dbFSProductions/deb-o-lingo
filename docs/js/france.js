@@ -9,7 +9,7 @@
 // `notes/france.md` has the reasoning.
 
 import { settings } from "./store.js";
-import { esc, homeLink, noVoice, player, state, stopEverything, toast, view } from "./core.js";
+import { esc, homeLink, noVoice, player, state, stopEverything, toast, view, soundTicket } from "./core.js";
 import { speech, browserSpeech } from "./speech.js";
 import { render } from "./app.js";
 
@@ -115,18 +115,20 @@ async function saveForOffline() {
 }
 
 async function say(button, text) {
+  if (button.dataset.busy === "1") return;
   player.stop();
   browserSpeech.stop();
-  if (button.dataset.busy === "1") return;
+  const wanted = soundTicket();
   button.dataset.busy = "1";
   button.classList.add("busy");
   try {
     const blob = await speech.modelAudio({ text, language: LANGUAGE }, frenchSettings());
+    if (!wanted()) return;
     if (blob) await player.play(blob);
     else if (browserSpeech.available(LANGUAGE)) browserSpeech.speak(text, LANGUAGE, { onSilent: noVoice });
     else noVoice();
-  } catch {
-    toast("Couldn't play that.");
+  } catch (error) {
+    if (error?.name !== "AbortError") toast("Couldn't play that.");
   } finally {
     button.dataset.busy = "0";
     button.classList.remove("busy");
