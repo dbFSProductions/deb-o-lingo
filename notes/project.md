@@ -237,3 +237,41 @@ back. `tools/checks/mic-listen.js` presses Listen (and Slow) with the mic
 open in both places, with every play spied on, and with a model clip
 loaded so that "nothing played" cannot just mean "nothing to play". Against
 v83 four of its eight assertions fail.
+
+## v89 — the history has a limit, and a refused save changes nothing
+
+From Xerra's v190, after its review of 28 December 2026 (*"We should be able to
+purge old attempts, there's no point keeping recordings beyond 5 old"*).
+
+**The newest five goes of each phrase are kept**, and everything from today
+until tomorrow, because a score may still be on its way. Every go used to stay
+for good, about 1 KB each in a localStorage of about 5 MB, so a few thousand
+goes filled the phone and nothing saved. `library.prune` runs at start, before
+anything else saves, and for a phrase each time a go is recorded. What it lets
+go is folded into `library.past`: how many, how many good, the best and first
+score, and the Review ladder as far as the last finished day. The shorter list is written before the
+summary, since on a full phone nothing fits until it has been; if either is
+refused, both go back. The recordings are deleted afterwards from a list on
+disk (`purgedAudio`), so closing the app part way leaves none behind.
+`prune` only lists them: a restore starts the deleting once all of it has
+fitted, or a rolled-back one would lose the audio of a go it put back.
+
+**The prizes** were read off every go since `awards.since`. The summary carries
+them too (`pro`: the best blend, and for each tier how many goes and the first
+one's date), so no count drops and a medal is still dated by the go that won it.
+
+**The sounds go, their score stays.** Xerra scores a go by its words, but here a
+word is the mean of its sounds. The sound-by-sound detail is most of what a go
+weighs and is dropped after its day, so `slimWord` keeps the mean as
+`soundScore`. Without it an old word would fall back to Azure's own score, far
+kinder, and old goes would go up by themselves.
+
+**A refused save changes nothing.** `removePhrase` and `removeAttempt` save the
+lists first and delete the audio after; if the phone refuses, everything goes
+back. A restore that is rolled back freezes saving until the reload
+(`storageHealth.frozen`), because memory still holds the backup, and the next
+save (the study clock's, every few seconds) would have put it over the library.
+
+**Backups are format 2**, since an older app would drop `past` and the levels
+with it. Older files are still read. Xerra's other backup fix, keeping decks
+newer than the file, isn't needed: the course here is code, not saved data.

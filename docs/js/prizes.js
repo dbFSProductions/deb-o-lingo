@@ -72,7 +72,7 @@ setInterval(studyTick, STUDY_TICK_MS);
 const prizeQueue = [];
 
 export function checkAwards({ silent = false } = {}) {
-  const fresh = awards.pending(library.attempts);
+  const fresh = awards.pending(library.attempts, library.past);
   for (const { id, at } of fresh) {
     if (!awards.grant(id, at)) continue;
     if (!silent) prizeQueue.push(id);
@@ -246,7 +246,7 @@ export function renderPrizes() {
   /* Winning months in a row, counting this one if it is already won and the
      ones before it otherwise — what the three-in-a-row is being built out of. */
   const run = month.won ? awards.seasonRun(month.key) : awards.seasonRun(monthPlus(month.key, -1));
-  const pro = awards.proSummary(library.attempts);
+  const pro = awards.proSummary(library.attempts, library.past);
   const flame = progress.currentStreak();
   const earned = Object.entries(awards.earned).sort((a, b) => new Date(b[1]) - new Date(a[1]));
   const match = awards.match;

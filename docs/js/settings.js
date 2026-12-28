@@ -2,7 +2,7 @@
 
 import { COURSE_LANGUAGE, LESSONS, STORIES, STORY_TIERS } from "./content.js";
 import {
-  library, settings, progress, audioStore, VOICES, RECALL_AFTER, MONTH_MISSES, PRO_TIERS, RestoreFailed,
+  library, settings, progress, audioStore, VOICES, RECALL_AFTER, ATTEMPTS_KEEP, MONTH_MISSES, PRO_TIERS, RestoreFailed,
 } from "./store.js";
 import { speech } from "./speech.js";
 import { cardAssistant } from "./card-assistant.js";
@@ -124,7 +124,8 @@ export function renderSettings() {
           library.customPhrases.length === 1 ? "" : "s"
         } ·
         ${library.favourites.length} favourite${library.favourites.length === 1 ? "" : "s"} ·
-        ${library.attempts.length} recordings. iOS can clear a web app's storage if it
+        ${library.attempts.length} recordings. The newest ${ATTEMPTS_KEEP} goes at each phrase
+        are kept; older ones are cleared the next day and still count. iOS can clear a web app's storage if it
         goes unused for a long time, so export once in a while.
       </p>
     </div>
