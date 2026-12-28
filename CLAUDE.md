@@ -234,6 +234,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   sheet, the cache filter.
 - `codex-review.js`: Codex's review of that port — a backup names its app and
   a sister app's is refused, a take finished after Next stays with its card.
+- `history-limit.js`: five goes a phrase, with the same level, Review and prizes as
+  the whole history gives; a full phone rescued; refused deletes and restores.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
 - `build-say.js`: Build's card sentences (the pool, read by the app's own
   code) and Now say it, against the fake microphone and Azure.
@@ -297,7 +299,7 @@ state below changed, update this one.
 
 ## State
 
-- **v86 / `debolingo-v86`** — `js/version.js` first, `sw.js` second.
+- **v88 / `debolingo-v88`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then seven tiles:
   Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
@@ -366,4 +368,8 @@ state below changed, update this one.
   in All Phrases and Review, the `aboutMe` store stays in the backup.
   `notes/about-me.md`.
 - v86: `about.js` deleted.
+- v88: the newest five goes of each phrase are kept, older ones folded into
+  `library.past` so levels, Review and the prizes don't change; a delete or a
+  restore the phone refuses changes nothing (backup format 2). From Xerra's
+  v187. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
