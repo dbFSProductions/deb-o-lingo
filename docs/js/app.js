@@ -116,6 +116,7 @@ progress.load();
 aboutMe.load();
 awards.load();
 stories.load();
+library.sweepRecordings();
 state.showTranslation = settings.showTranslationUpFront;
 /* Anything won while the app was closed — the week turning over at
    midnight is the usual case — is written down quietly rather than thrown
