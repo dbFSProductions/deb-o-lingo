@@ -236,6 +236,8 @@ dependency); `run.sh` sets `NODE_PATH` to the global npm root.
   a sister app's is refused, a take finished after Next stays with its card.
 - `history-limit.js`: five goes a phrase, with the same level, Review and prizes as
   the whole history gives; a full phone rescued; refused deletes and restores.
+- `leftover-audio.js`: a recording no go points at goes after thirty days, and
+  not if its go comes back first.
 - `take-order.js`: an older take finishing late leaves the newer on screen.
 - `ui-refresh.js`: dark-mode lettering measured, the festive look starting and
   ending with the app left open, its ribbon, and nothing scrolling sideways.
@@ -304,7 +306,7 @@ state below changed, update this one.
 
 ## State
 
-- **v89 / `debolingo-v89`** — `js/version.js` first, `sw.js` second.
+- **v90 / `debolingo-v90`** — `js/version.js` first, `sw.js` second.
 - Home is the week strip, the Review strip and the France strip under it,
   then seven tiles:
   Practice, Words, Quick, Match, Stories, Build, All Phrases (across the foot); plus
@@ -386,4 +388,6 @@ state below changed, update this one.
   `library.past` so levels, Review and the prizes don't change; a delete or a
   restore the phone refuses changes nothing (backup format 2). From Xerra's
   v190. `notes/project.md`.
+- v90: recordings no go has pointed at for thirty days are deleted
+  (`library.sweepRecordings`). From Xerra's v191. `notes/project.md`.
 - Not built: "Say it your way", demotion, road mode. `notes/project.md`.
